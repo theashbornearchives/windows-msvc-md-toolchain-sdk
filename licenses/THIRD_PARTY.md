@@ -1,8 +1,8 @@
-# Third-party component inventory and redistribution review
+# Third-party component inventory and redistribution requirements
 
 The Windows MSVC /MD Toolchain SDK integrates independently maintained software. The author does not claim ownership of upstream libraries or tools. Each component retains its own copyright, licensing and applicable redistribution conditions.
 
-This is a preliminary inventory and notice-location index for the original SDK.zip, not a complete license bundle, legal clearance, or substitute for required upstream source or notices. Review and complete the applicable obligations before publishing the binary archive.
+This inventory records observed components and known redistribution requirements for the identified original SDK.zip. It is not a complete license bundle, legal clearance, or substitute for required upstream source or notices. The separately documented obligations must be satisfied before publication.
 
 ## Component inventory
 
@@ -35,7 +35,7 @@ Version identifiers above are artifact-level observations, not an independently 
 
 ## Existing notice locations in SDK.zip
 
-A fresh archive filename inventory identified the following license, copyright, notice and author-file candidates. This filename inventory does not certify the content or coverage of the files.
+The following 14 license and attribution files were identified in the original ZIP and individually SHA-256 hashed. See [EMBEDDED_NOTICES.sha256](EMBEDDED_NOTICES.sha256) for exact identities; these files do not establish complete upstream notice coverage.
 
 - SDK/cpython/amd64/LICENSE.txt
 - SDK/doc/cmake-4.0/LICENSE.rst
@@ -54,7 +54,7 @@ A fresh archive filename inventory identified the following license, copyright, 
 
 These are observed files, not proof that the archive includes every required notice. In particular, verify version-specific licensing and source obligations for copyleft components, including the IDN/charset libraries, and Microsoft runtime redistribution terms. Dynamic linking is not a blanket exemption from redistribution requirements.
 
-## Release completion
+## Distribution requirements
 
 Obtain exact upstream license texts, copyright notices, applicable corresponding source or source offers, and any required modification notices for every distributed component. The author's original materials are addressed separately in [LICENSE](../LICENSE). Do not apply that license to third-party code.
 
@@ -81,7 +81,7 @@ Two Microsoft runtime files were observed: SDK/cpython/amd64/vcruntime140.dll an
 
 Primary references: [GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html), [GPLv3](https://www.gnu.org/licenses/gpl-3.0.en.html), [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html), [Visual Studio 2022 redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution), [Microsoft Visual C++ redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files).
 
-## Release checklist (open)
+## Distribution compliance checklist
 
 - [ ] Map all delivered binaries, libraries, headers, tools, data and vendored dependencies to exact upstream versions, source archives and applicable license texts.
 - [ ] Preserve full required upstream license and copyright notices in an accompanying notice bundle.
@@ -89,7 +89,8 @@ Primary references: [GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html), [GPLv3
 - [ ] Verify applicable relinking and replacement rights for combined LGPL works and absence of incompatible additional restrictions.
 - [ ] Verify Microsoft redistribution permission for each included Microsoft file, or remove files not authorized for redistribution.
 - [ ] Record exact source links or accompanying source assets and license evidence for each release; verify access and match to the shipped binary versions.
-- [ ] Include the author's Free Public SDK License with the release documentation, preserving third-party terms.
+- [x] Adopt the author's [Free Public SDK License](../LICENSE) in the repository, preserving third-party terms.
+- [ ] Include that license and the required third-party materials with the actual release assets.
 - [ ] Confirm final archive and notices match the actual asset(s) before publication.
 
-No box is marked complete merely because upstream guidance is linked. If required source or notice material cannot be recovered for a component, hold or exclude that component from the public binary distribution until resolved.
+See [UPSTREAM_SOURCES.md](UPSTREAM_SOURCES.md) for component source discovery locations. No upstream obligation is marked complete merely because guidance or a source URL is recorded. If required source or notice material cannot be recovered for a component, hold or exclude that component from the public binary distribution until resolved.

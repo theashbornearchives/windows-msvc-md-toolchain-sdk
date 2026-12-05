@@ -1,21 +1,39 @@
-# Publishing the first free public binary release
+# v1.0.0 release publication procedure
 
-The repository documentation describes the release policy. It does not assert that the binary archive has already been published or that upstream obligations have been discharged.
+This is the maintainer procedure for publishing the free public Windows MSVC /MD SDK release. The repository documents the final free-use distribution policy; the binary archive has not yet been published.
 
-## Owner release checklist
+## Completed repository work
 
-- [ ] Confirm author-owned materials are covered by the repository Free Public SDK License v1.0.
-- [ ] Finish the exact-version third-party license and source inventory in licenses/THIRD_PARTY.md. Attach the complete required notices and corresponding-source materials using a distribution method allowed by the applicable upstream licenses. If obligations cannot be met, do not distribute affected files until resolved.
-- [ ] Confirm permission for the two Microsoft runtime DLLs in the CPython subtree or exclude unauthorized copies.
-- [ ] Review binary security and private build/debug path exposure; record any limitations and test the intended tools and dependency chains on clean Windows.
-- [ ] Verify the final archive and notices. The existing SHA256SUMS.txt identifies the original, unchanged SDK.zip. If the archive changes, regenerate the checksum and inventory instead of reusing the original values.
-- [ ] Create a GitHub Release, suggested tag v1.0.0 and title Windows MSVC /MD Toolchain SDK — Free Public Release. This is a proposed initial public version label, not an assertion about historical versions.
-- [ ] Attach SDK.zip, the matching SHA256SUMS.txt and the required license/notice/source assets or compliant source-access materials. Include the author license with the release documentation. GitHub's automatically generated source-code ZIP contains repository files, not the compiled SDK.
-- [ ] Use RELEASE_NOTES.md as the release description; confirm all links and asset downloads work and the final digest matches.
-- [ ] Publish when the above distribution obligations are satisfied. Update any preparation-only language if necessary.
+- [x] Free Public SDK License v1.0 adopted for author-owned materials; upstream rights remain separate.
+- [x] Technical README, release notes, support, security policy, issue form, consumer example, compatibility guidance and archive identification.
+- [x] Original archive SHA-256 verified and included in SHA256SUMS.txt.
+- [x] Existing license and attribution file inventory recorded with exact hashes and upstream source discovery locations documented.
 
-Repository metadata suggestion: Windows x64 C/C++ SDK for MSVC v143 and /MD. Precompiled, portable, static-first dependency stack with gRPC, Protobuf, Abseil, OpenSSL, cURL, CMake and Ninja. Free public distribution.
+## Publication requirements
 
-Suggested topics: cpp, c, windows, msvc, sdk, x64, cmake, ninja, grpc, protobuf, openssl, static-linking, build-tools, dependency-management.
+- [ ] Complete applicable third-party license and corresponding-source obligations, including original build modifications and required build/install scripts. See [third-party requirements](../licenses/THIRD_PARTY.md) and [source locators](../licenses/UPSTREAM_SOURCES.md). A version number or upstream link alone does not establish corresponding source.
+- [ ] Verify redistribution authorization for the Microsoft runtime files in the CPython subtree, or remove unauthorized copies in a separately identified release package.
+- [ ] Review security and build/debug-path exposure; validate intended dependency chains on Windows.
+- [ ] Confirm the asset and accompanying notices correspond exactly. The checksum identifies the unchanged original SDK.zip; regenerate if a new package is produced.
 
-Use [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases/new) for the owner-controlled upload and publication. Do not commit the large binary archive directly to Git history.
+## GitHub release configuration
+
+| Field | Value |
+| --- | --- |
+| Tag | v1.0.0 |
+| Target | main |
+| Title | Windows MSVC /MD Toolchain SDK — Free Public Release |
+| Binary asset | SDK.zip |
+| Verification asset | SHA256SUMS.txt |
+| Licensing assets | Author license and all applicable upstream notices and source-distribution materials |
+| Description | [RELEASE_NOTES.md](../RELEASE_NOTES.md) |
+
+Create the release at [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases/new). Use the actual SDK.zip asset, not GitHub's auto-generated source archive. Do not commit the large binary ZIP to Git history. Confirm the actual public download and hash after publication.
+
+## Repository About metadata
+
+Description: Windows x64 C/C++ SDK for MSVC v143 and /MD. Precompiled, portable, static-first dependency stack featuring gRPC, Protobuf, Abseil, OpenSSL, cURL, CMake and Ninja. Free public distribution.
+
+Topics: cpp, c, windows, msvc, sdk, x64, cmake, ninja, grpc, protobuf, openssl, static-linking, native-development, build-tools, dependency-management.
+
+The repository About settings and release asset publication are separate from the repository file history.

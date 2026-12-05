@@ -59,7 +59,7 @@ venv/
 *.tar.gz
 *.tar.xz
 
-# ── Certificates / keys (docs-only repo shouldn’t contain real ones) ─────
+# ── Certificates / keys (avoid committing private keys and certificate material) ─────
 certs/*.pem
 *.key
 *.pfx

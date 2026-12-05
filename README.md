@@ -2,7 +2,7 @@
 
 A precompiled, portable C/C++ linking SDK for Windows x64, built around MSVC v143 (Visual Studio 2022), the dynamic C runtime (`/MD`), static-first linking, and an integrated dependency stack.
 
-**Distribution:** free public binary distribution through [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases). This repository contains documentation; the SDK ZIP is distributed separately as a release asset. The first free binary release will appear on the Releases page once the accompanying redistribution materials are complete.
+**Free public SDK — Windows x64 / MSVC v143 / /MD.** The SDK's download channel is [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases). The repository contains documentation, licensing, component information and a consumer example; the compiled SDK is distributed separately as `SDK.zip`. The v1.0.0 binary download is not yet available; publication requires the accompanying redistribution materials.
 
 ## Why this exists
 
@@ -18,9 +18,9 @@ Native Windows C/C++ development often involves incompatible runtime settings, l
 
 The SDK is an already-built, integrated installation tree, intended to be extracted and used directly with a compatible Windows/MSVC environment. It does not require developers to recreate the original build environment or reinstall every dependency merely to link against the supplied libraries.
 
-The original build and installation configurations are a separate matter. Reconfiguring, regenerating, rebuilding, or reinstalling individual components may require changing absolute paths and installation prefixes associated with the original build environment. Generated installation metadata is not a universally relocatable build recipe.
+The original build and installation configurations are a separate matter. Reconfiguring, regenerating, rebuilding, or reinstalling individual components may require changing absolute paths and installation prefixes associated with the original build environment. Generated installation metadata is not a universally relocatable build recipe. The ZIP is an installed snapshot, not a complete archive of the original configured build trees, build commands or source trees.
 
-Some component-specific consumer metadata and runtime resources may also require local configuration (for example, pkg-config prefixes and certificate paths). The original author's development environment was validated; universal clean-machine operation of every included executable and optional component has not been independently established. This is not a claim that the precompiled SDK must be rebuilt before use.
+Some component-specific consumer metadata and runtime resources may also require local configuration (for example, pkg-config prefixes and certificate paths). The author reports validation in the original development environment; universal clean-machine operation of every included executable and optional component has not been independently established. This is not a claim that the precompiled SDK must be rebuilt before use.
 
 ## Included tools
 
@@ -57,6 +57,8 @@ The SDK is not a compiler or a replacement for the Windows SDK. No vcpkg or Cona
 
 ## Getting started
 
+The [direct-link consumer example](examples/zlib-smoke/README.md) demonstrates how to use the supplied headers and static library without rebuilding a dependency or relying on a hard-coded original installation path.
+
 1. Download the SDK archive from [Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases) once published. Select the separately attached `SDK.zip`, not GitHub's automatically generated source-code ZIP.
 2. Extract it to a directory of your choice.
 3. Open a Visual Studio x64 developer command prompt.
@@ -70,13 +72,13 @@ The original layout includes a CA certificate bundle under `certs/`. Configure t
 
 ## Licensing and attribution
 
-The SDK is intended for free public distribution under the [Free Public SDK License](LICENSE), Version 1.0, for the author's original materials. Personal, educational, research, and commercial development are permitted without royalties to the author, including distribution of independently developed applications. Standalone redistribution, mirroring or resale of author-owned SDK materials requires permission except as expressly allowed by the license or law.
+The SDK's author-owned materials are licensed for free public use under the [Free Public SDK License](LICENSE), Version 1.0, for the author's original materials. Personal, educational, research, and commercial development are permitted without royalties to the author, including distribution of independently developed applications. Standalone redistribution, mirroring or resale of author-owned SDK materials requires permission except as expressly allowed by the license or law.
 
-The bundled libraries and tools remain separately licensed. The author does not claim ownership of upstream components or impose additional restrictions on upstream license rights. See the [third-party inventory and redistribution review](licenses/THIRD_PARTY.md). The binary release remains pending completion of applicable notice and source-distribution obligations.
+The bundled libraries and tools remain separately licensed. The author does not claim ownership of upstream components or impose additional restrictions on upstream license rights. See the [third-party inventory and redistribution requirements](licenses/THIRD_PARTY.md), [upstream source locators](licenses/UPSTREAM_SOURCES.md), and [embedded notice inventory](licenses/EMBEDDED_NOTICES.sha256). The binary release remains pending completion of applicable notice and source-distribution obligations.
 
 ## Support and feedback
 
-See [SUPPORT.md](SUPPORT.md), [compatibility and usage details](docs/COMPATIBILITY.md), and [release notes](RELEASE_NOTES.md). Questions about linking, dependency integration, portability, and rebuilding are welcome.
+See [SUPPORT.md](SUPPORT.md), [compatibility and usage details](docs/COMPATIBILITY.md), [release notes](RELEASE_NOTES.md), and [security reporting](SECURITY.md). Questions about linking, dependency integration, portability, and rebuilding are welcome.
 
 ## FAQ
 

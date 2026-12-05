@@ -26,6 +26,6 @@ Using the installed artifacts is distinct from regenerating the original build a
 - Some optional tools and older dependency versions require further clean-machine and security validation.
 - The archive is an installed SDK snapshot, not a complete source rebuild kit.
 
-Third-party components retain their respective licenses. Complete applicable redistribution notices, source obligations and the author's distribution terms before attaching the public asset.
+Author-owned materials are covered by the [Free Public SDK License](LICENSE), Version 1.0, permitting free personal and commercial development while reserving standalone redistribution rights. Third-party components retain their respective licenses and rights. Complete the applicable redistribution notices, corresponding-source requirements and other obligations documented in [licenses/THIRD_PARTY.md](licenses/THIRD_PARTY.md) before attaching the public asset.
 
 See the README for component inventory and usage. Feedback and reproducible technical reports are welcome.

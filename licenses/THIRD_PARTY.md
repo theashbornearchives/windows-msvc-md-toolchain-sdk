@@ -22,23 +22,35 @@ This is a preliminary inventory and notice-location index for the original SDK.z
 | GoogleTest / GoogleMock | 1.17.0 |
 | CMake | 4.0 resource tree; embedded 4.0.3 build string |
 | CPython | 3.10 series |
-| Other components | Abseil, RE2, Brotli, bzip2, Expat, libarchive, libiconv, libidn2, libpsl, libunistring, Ninja, NASM, re2c; exact versions and transitive components require confirmation |
+| Abseil | 20250512.1 (LTS header macros) |
+| libarchive | 3.8.1 (archive.h) |
+| Expat | 2.7.1 (expat.h) |
+| libiconv | 1.17 (iconv.h) |
+| libidn2 | 2.3.8 (idn2.h) |
+| libunistring | 1.3 (unistring/version.h) |
+| libpsl | 0.21.5 (libpsl.h) |
+| Other components | RE2, Brotli, bzip2, Ninja, NASM, re2c, utf8_range, upb, and vendored dependencies; exact versions and transitive components require confirmation |
 
 Version identifiers above are artifact-level observations, not an independently authenticated upstream build provenance statement.
 
 ## Existing notice locations in SDK.zip
+
+A fresh archive filename inventory identified the following license, copyright, notice and author-file candidates. This filename inventory does not certify the content or coverage of the files.
 
 - SDK/cpython/amd64/LICENSE.txt
 - SDK/doc/cmake-4.0/LICENSE.rst
 - SDK/doc/cmake-4.0/cmcppdap/NOTICE
 - SDK/doc/cmake-4.0/cmlibrhash/COPYING
 - SDK/doc/cmake-4.0/cmsys/Copyright.txt
+- SDK/share/doc/libssh2/AUTHORS
 - SDK/share/doc/libssh2/COPYING
 - SDK/share/doc/libuv/LICENSE
 - SDK/share/doc/libuv/LICENSE-extra
+- SDK/share/doc/xz/AUTHORS
 - SDK/share/doc/xz/COPYING
 - SDK/share/doc/xz/COPYING.0BSD
 - SDK/share/doc/xz/COPYING.GPLv2
+- SDK/share/expat/AUTHORS
 
 These are observed files, not proof that the archive includes every required notice. In particular, verify version-specific licensing and source obligations for copyleft components, including the IDN/charset libraries, and Microsoft runtime redistribution terms. Dynamic linking is not a blanket exemption from redistribution requirements.
 
@@ -60,6 +72,14 @@ Obtain exact upstream license texts, copyright notices, applicable corresponding
 | All other libraries and tools | Exact upstream release license files, including transitive vendored code | Preserve required copyright notices, license texts, attribution, and modification notices; confirm actual component/version and linked dependencies. |
 
 These are starting points, not confirmation of the licensing of a particular compiled artifact. For GPL/LGPL distribution guidance see the [GNU licensing FAQ](https://www.gnu.org/licenses/gpl-faq.html). Dynamic linkage alone does not discharge obligations when distributing the libraries themselves.
+
+## Exact source and redistribution evidence still required
+
+Header macros identify candidate versions, not the exact source trees or patches from which all distributed binaries were compiled. The archive contains no identifiable source tarballs, CMakeCache.txt, cmake_install.cmake, install_manifest.txt, or build.ninja files under those exact names. Separate build records and original source trees may exist outside the ZIP. Recover them before claiming source closure. Do not treat a link to an upstream homepage as a corresponding-source offer.
+
+Two Microsoft runtime files were observed: SDK/cpython/amd64/vcruntime140.dll and SDK/cpython/amd64/vcruntime140_1.dll. Their presence does not establish redistribution authorization. The missing libiconv-2.dll and libintl-8.dll are not part of the original distribution; if supplied later, add them to the inventory and verify their actual licenses and versions.
+
+Primary references: [GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html), [GPLv3](https://www.gnu.org/licenses/gpl-3.0.en.html), [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html), [Visual Studio 2022 redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution), [Microsoft Visual C++ redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files).
 
 ## Release checklist (open)
 

@@ -4,7 +4,7 @@ This index identifies upstream projects and the version evidence recovered from 
 
 | Component | Observed version | Upstream source location |
 | --- | --- | --- |
-| OpenSSL | 3.5.0; separate 1.1 family in CPython | [OpenSSL](https://github.com/openssl/openssl/releases) |
+| OpenSSL | 3.5.0; 1.1.1u in CPython | [OpenSSL](https://github.com/openssl/openssl/releases) |
 | curl | 8.14.1 | [curl](https://curl.se/download.html) |
 | gRPC | 1.74.0 | [gRPC](https://github.com/grpc/grpc/releases) |
 | Protocol Buffers C++ | 6.31.1 | [protobuf](https://github.com/protocolbuffers/protobuf/releases) — reconcile language runtime version with upstream release tag |
@@ -18,7 +18,7 @@ This index identifies upstream projects and the version evidence recovered from 
 | XZ/liblzma | 5.8.1 | [xz](https://github.com/tukaani-project/xz/releases) |
 | GoogleTest/GoogleMock | 1.17.0 | [googletest](https://github.com/google/googletest/releases) |
 | CMake | 4.0.3 build string | [CMake](https://github.com/Kitware/CMake/releases) |
-| CPython | 3.10 series | [CPython](https://www.python.org/downloads/source/) — patch version unknown |
+| CPython | 3.10.13 | [CPython](https://www.python.org/downloads/source/) |
 | libarchive | 3.8.1 | [libarchive](https://github.com/libarchive/libarchive/releases) |
 | Expat | 2.7.1 | [libexpat](https://github.com/libexpat/libexpat/releases) |
 | libiconv | 1.17 | [GNU archive directory](https://ftp.gnu.org/gnu/libiconv/) |
@@ -27,13 +27,13 @@ This index identifies upstream projects and the version evidence recovered from 
 | libpsl | 0.21.5 | [libpsl](https://github.com/rockdaboot/libpsl/releases) |
 | RE2 | Not established | [RE2](https://github.com/google/re2) |
 | Brotli | Not established | [Brotli](https://github.com/google/brotli) |
-| bzip2 | Not established | [bzip2](https://sourceware.org/bzip2/) |
-| Ninja | Not established | [Ninja](https://github.com/ninja-build/ninja/releases) |
-| NASM | Not established | [NASM](https://www.nasm.us/) |
-| re2c | Not established | [re2c](https://github.com/skvadrik/re2c/releases) |
+| bzip2 | 1.0.8 | [bzip2](https://sourceware.org/bzip2/) |
+| Ninja | 1.13.0 | [Ninja](https://github.com/ninja-build/ninja/releases) |
+| NASM | 2.16.03 | [NASM](https://www.nasm.us/) |
+| re2c | 4.2 (candidate executable version string) | [re2c](https://github.com/skvadrik/re2c/releases) |
 | utf8_range, upb and vendored dependencies | Not established | Reconcile with the actual protobuf/gRPC source trees and embedded third-party notices |
 | GNU gettext/libintl, if added | Not in original ZIP as imported libintl-8.dll | [GNU gettext](https://www.gnu.org/software/gettext/) |
-| Microsoft Visual C++ runtime DLLs | Exact provenance unverified | [Microsoft redistribution terms](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) |
+| Microsoft Visual C++ runtime DLLs | 14.29.30157.0; exact origin and permission unverified | [Microsoft redistribution terms](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) |
 
 The GNU source archive indexes and project sites help locate candidate upstream versions. A candidate source archive is not necessarily the complete corresponding source for a locally configured or modified build. See [GNU license guidance](https://www.gnu.org/licenses/gpl-faq.html) and [third-party requirements](THIRD_PARTY.md). In particular, source obligations may require providing the actual modifications, build and installation scripts, and appropriate relinking information; comply with the applicable license version and method of distribution. The upstream project links are navigation references, not a comprehensive verified set of exact source archives.
 

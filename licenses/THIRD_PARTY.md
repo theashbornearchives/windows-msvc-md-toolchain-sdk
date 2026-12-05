@@ -8,7 +8,7 @@ This inventory records observed components and known redistribution requirements
 
 | Component | Version evidence from original archive |
 | --- | --- |
-| OpenSSL | 3.5.0; separate CPython-related OpenSSL 1.1 binaries |
+| OpenSSL | 3.5.0; CPython-related OpenSSL 1.1.1u (libcrypto string and libssl version resource) |
 | cURL/libcurl | 8.14.1 |
 | gRPC | 1.74.0 |
 | Protocol Buffers C++ | 6.31.1 |
@@ -21,7 +21,7 @@ This inventory records observed components and known redistribution requirements
 | XZ/liblzma | 5.8.1 |
 | GoogleTest / GoogleMock | 1.17.0 |
 | CMake | 4.0 resource tree; embedded 4.0.3 build string |
-| CPython | 3.10 series |
+| CPython | 3.10.13 (binary string and PE version resource) |
 | Abseil | 20250512.1 (LTS header macros) |
 | libarchive | 3.8.1 (archive.h) |
 | Expat | 2.7.1 (expat.h) |
@@ -29,7 +29,11 @@ This inventory records observed components and known redistribution requirements
 | libidn2 | 2.3.8 (idn2.h) |
 | libunistring | 1.3 (unistring/version.h) |
 | libpsl | 0.21.5 (libpsl.h) |
-| Other components | RE2, Brotli, bzip2, Ninja, NASM, re2c, utf8_range, upb, and vendored dependencies; exact versions and transitive components require confirmation |
+| bzip2 | 1.0.8 (libbz2.lib embedded version string) |
+| Ninja | 1.13.0 (executable string) |
+| NASM | 2.16.03 (executable string) |
+| re2c | 4.2 (executable string; candidate version) |
+| Other components | RE2, Brotli, utf8_range, upb, and vendored dependencies; exact versions and transitive components require confirmation |
 
 Version identifiers above are artifact-level observations, not an independently authenticated upstream build provenance statement.
 
@@ -77,7 +81,7 @@ These are starting points, not confirmation of the licensing of a particular com
 
 Header macros identify candidate versions, not the exact source trees or patches from which all distributed binaries were compiled. The archive contains no identifiable source tarballs, CMakeCache.txt, cmake_install.cmake, install_manifest.txt, or build.ninja files under those exact names. Separate build records and original source trees may exist outside the ZIP. Recover them before claiming source closure. Do not treat a link to an upstream homepage as a corresponding-source offer.
 
-Two Microsoft runtime files were observed: SDK/cpython/amd64/vcruntime140.dll and SDK/cpython/amd64/vcruntime140_1.dll. Their presence does not establish redistribution authorization. The missing libiconv-2.dll and libintl-8.dll are not part of the original distribution; if supplied later, add them to the inventory and verify their actual licenses and versions.
+Two Microsoft runtime files were observed: SDK/cpython/amd64/vcruntime140.dll and SDK/cpython/amd64/vcruntime140_1.dll. Both have PE file version 14.29.30157.0. Their presence does not establish redistribution authorization. The missing libiconv-2.dll and libintl-8.dll are not part of the original distribution; if supplied later, add them to the inventory and verify their actual licenses and versions.
 
 Primary references: [GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html), [GPLv3](https://www.gnu.org/licenses/gpl-3.0.en.html), [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html), [Visual Studio 2022 redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution), [Microsoft Visual C++ redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files).
 
@@ -98,3 +102,7 @@ See [UPSTREAM_SOURCES.md](UPSTREAM_SOURCES.md) for component source discovery lo
 ## Retrieved upstream license files
 
 See the [version-tagged upstream license collection](upstream/README.md) for original texts collected from upstream, verified Git blob identifiers, and remaining local evidence requirements. This supplements the embedded notices and does not by itself satisfy all applicable source-distribution obligations.
+
+## Source delivery and owner evidence
+
+See [SOURCE_DELIVERY.md](SOURCE_DELIVERY.md) for version-specific upstream source archive candidates and the remaining original-build evidence. See [upstream/README.md](upstream/README.md) for the reconciled license collection. The repository is not a complete corresponding-source distribution until source identity, actual modifications and required build/install instructions are confirmed.

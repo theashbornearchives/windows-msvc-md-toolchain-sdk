@@ -37,3 +37,7 @@ Description: Windows x64 C/C++ SDK for MSVC v143 and /MD. Precompiled, portable,
 Topics: cpp, c, windows, msvc, sdk, x64, cmake, ninja, grpc, protobuf, openssl, static-linking, native-development, build-tools, dependency-management.
 
 The repository About settings and release asset publication are separate from the repository file history.
+
+## License collection status
+
+The [upstream license collection](../licenses/upstream/README.md) and [source delivery requirements](../licenses/SOURCE_DELIVERY.md) record retrieved texts and remaining original-build evidence. The [local inventory script](../tools/Collect-SdkLicensingEvidence.ps1) is read-only and its output must be reviewed before sharing. It does not certify compliance.

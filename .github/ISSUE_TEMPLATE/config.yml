@@ -1,8 +1,8 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Public Q&A — Access Questions (Discussions)
-    url: https://github.com/theasthomearchives/windows-msvc-md-toolchain-sdk/discussions/new?category=access-questions
-    about: Ask general questions about editions, shipping DLLs, or suitability.
-  - name: Private email (pricing/invoices/security reviews)
-    url: mailto:stillstanding.stillburning@gmail.com
-    about: Use email for sensitive topics or anything that needs privacy.
+  - name: Public SDK Q&A
+    url: https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/discussions
+    about: Ask about linking, DLL deployment, configuration or component reinstallation.
+  - name: SDK releases
+    url: https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases
+    about: Download published SDK versions and read release notes.

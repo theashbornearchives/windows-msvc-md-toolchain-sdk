@@ -2,7 +2,7 @@
 
 A precompiled, portable C/C++ linking SDK for Windows x64, built around MSVC v143 (Visual Studio 2022), the dynamic C runtime (`/MD`), static-first linking, and an integrated dependency stack.
 
-**Distribution:** free public binary distribution through [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases). This repository contains documentation; the SDK ZIP is distributed separately as a release asset. The first free release is being prepared.
+**Distribution:** free public binary distribution through [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases). This repository contains documentation; the SDK ZIP is distributed separately as a release asset. The first free binary release will appear on the Releases page once the accompanying redistribution materials are complete.
 
 ## Why this exists
 
@@ -44,20 +44,20 @@ Some component-specific consumer metadata and runtime resources may also require
 | Character sets / IDN / PSL | libiconv, libidn2, libpsl, libunistring |
 | Testing | GoogleTest / GoogleMock, including configurations with and without Abseil integration |
 
-The original integration includes static libraries and headers as well as import libraries for supplied DLLs. The intended dynamic library set includes `libidn2-0.dll`, `libunistring-5.dll`, `libpsl-5.dll`, `uv.dll`, and `zlib.dll` (with `zlibstatic.lib` also available). This is not a guarantee of complete runtime DLL closure for all optional bundled tools; check the dependencies of the binaries actually used.
+The original integration includes static libraries and headers as well as import libraries for supplied DLLs. The original design minimizes dynamic linking, but the archive also contains DLLs for UTF-8 range/validity and Zstandard, libpsl aliases, OpenSSL providers, and the separate CPython runtime. See [compatibility and archive details](docs/COMPATIBILITY.md) for exact observed top-level DLL names and known dependency requirements. The original archive does not include `libiconv-2.dll` or `libintl-8.dll`; affected import chains must resolve them separately.
 
 ## Requirements
 
 - Windows x64 (Windows 10/11 target).
 - Visual Studio 2022 / MSVC v143 and a compatible Windows SDK for compiling and linking consumer applications.
-- Appropriate Microsoft Visual C++ Redistributable for applications requiring the dynamic CRT.
+- Appropriate [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) for applications requiring the dynamic CRT.
 - Use `/MD` consistently when linking against the SDK's release libraries.
 
 The SDK is not a compiler or a replacement for the Windows SDK. No vcpkg or Conan installation is required for normal consumption of the included precompiled libraries.
 
 ## Getting started
 
-1. Download the SDK archive from [Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases) once published.
+1. Download the SDK archive from [Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases) once published. Select the separately attached `SDK.zip`, not GitHub's automatically generated source-code ZIP.
 2. Extract it to a directory of your choice.
 3. Open a Visual Studio x64 developer command prompt.
 4. Configure your project with the SDK's include and library directories and use the bundled tools as needed.
@@ -76,7 +76,7 @@ The bundled libraries and tools remain separately licensed. The author does not 
 
 ## Support and feedback
 
-See [SUPPORT.md](SUPPORT.md). Questions about linking, dependency integration, portability, and rebuilding are welcome.
+See [SUPPORT.md](SUPPORT.md), [compatibility and usage details](docs/COMPATIBILITY.md), and [release notes](RELEASE_NOTES.md). Questions about linking, dependency integration, portability, and rebuilding are welcome.
 
 ## FAQ
 

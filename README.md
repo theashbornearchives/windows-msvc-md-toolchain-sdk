@@ -70,7 +70,9 @@ The original layout includes a CA certificate bundle under `certs/`. Configure t
 
 ## Licensing and attribution
 
-The intention is to distribute the SDK at no charge. Third-party software remains governed by its respective licenses. Free download does not automatically grant rights to redistribute every component or the author's original documentation and build materials. The repository's current license remains in effect until the updated terms are finalized. Required third-party notices and source obligations must accompany the distributed components as applicable.
+The SDK is intended for free public distribution under the [Free Public SDK License](LICENSE), Version 1.0, for the author's original materials. Personal, educational, research, and commercial development are permitted without royalties to the author, including distribution of independently developed applications. Standalone redistribution, mirroring or resale of author-owned SDK materials requires permission except as expressly allowed by the license or law.
+
+The bundled libraries and tools remain separately licensed. The author does not claim ownership of upstream components or impose additional restrictions on upstream license rights. See the [third-party inventory and redistribution review](licenses/THIRD_PARTY.md). The binary release remains pending completion of applicable notice and source-distribution obligations.
 
 ## Support and feedback
 
@@ -86,4 +88,4 @@ See [SUPPORT.md](SUPPORT.md). Questions about linking, dependency integration, p
 
 **Does it support /MT?** This distribution targets /MD. An /MT build is not included as a supported edition.
 
-**Is this an open-source release?** The SDK is intended to be freely downloadable; the distribution terms for the author's own work and the licenses of the bundled upstream components are separate.
+**Is this an open-source release?** The author's original materials are licensed for free use, not under an open-source license. Bundled upstream components retain their own open-source or other applicable licenses.

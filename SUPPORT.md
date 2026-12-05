@@ -1,12 +1,11 @@
-# Access & Support
+# SDK support
 
-**Paid access:** binaries, install trees, and build scripts are sold under a commercial license.
+The Windows MSVC /MD Toolchain SDK is transitioning to free public distribution through [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases).
 
-- **Public questions:** use **Discussions → Access Questions**  
-  https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/discussions/categories/access-questions
-- **Formal requests (access, trials, quotes):** open an **Access request** issue  
-  https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/issues/new?template=access-request.yml
-- **Private topics (pricing, invoices, security reviews):** email  
-  stillstanding.stillburning@gmail.com
+For general questions, use [GitHub Discussions](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/discussions). For reproducible technical problems, [open an issue](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/issues/new/choose).
 
-*A Gumroad store page is coming soon; the purchase link will be added here when live.*
+Include Windows version, architecture, MSVC version, SDK release, runtime selection, affected component, reproduction steps and relevant error output. Indicate whether the issue concerns direct consumption of the precompiled SDK or rebuilding/reinstalling a component.
+
+Do not post credentials, private paths or sensitive information. For sensitive security reports, use the project contact: stillstanding.stillburning@gmail.com.
+
+Support is provided on a best-effort basis; no commercial support agreement is implied.

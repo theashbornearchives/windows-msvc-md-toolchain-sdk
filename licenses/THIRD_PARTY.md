@@ -44,4 +44,32 @@ These are observed files, not proof that the archive includes every required not
 
 ## Release completion
 
-Obtain exact upstream license texts, copyright notices, applicable corresponding source or source offers, and any required modification notices for every distributed component. Document the author's separate terms for original material. Do not apply a single project license to third-party code.
+Obtain exact upstream license texts, copyright notices, applicable corresponding source or source offers, and any required modification notices for every distributed component. The author's original materials are addressed separately in [LICENSE](../LICENSE). Do not apply that license to third-party code.
+
+## Priority upstream obligations (review required)
+
+| Component / family | Upstream licensing information | Required review |
+| --- | --- | --- |
+| libidn2 | [GNU libidn project](https://www.gnu.org/software/libidn/) — library dual GPL/LGPL licensing | Identify exact release and license option; distinguish library and tools; supply applicable notices, corresponding source, and relinking information where required. |
+| libunistring | [GNU libunistring](https://www.gnu.org/software/libunistring/) | Confirm exact version and dual-license terms from source archive; preserve source availability and notices. |
+| libiconv | [GNU libiconv](https://www.gnu.org/software/libiconv/) — library LGPL; iconv utility GPL | Identify which library/utility artifacts are shipped; comply with each applicable version's terms. |
+| libpsl | [Upstream repository](https://github.com/rockdaboot/libpsl) — MIT with separately licensed parts | Preserve license, notices and data provenance; check transitive IDN dependencies independently. |
+| libintl (if added) | [GNU gettext license information](https://www.gnu.org/software/gettext/manual/html_node/Licenses.html) | Identify exact build/version and satisfy applicable LGPL obligations. |
+| XZ/liblzma | Exact release's COPYING files | Distinguish libraries, executables, and bundled code; comply with GPL obligations wherever applicable. |
+| Microsoft redistributables (if included) | [Visual Studio 2022 redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) | Verify every included binary against the applicable Visual Studio license and authorized redistribution terms. Prefer the official redistributable download for runtime prerequisites where appropriate. |
+| All other libraries and tools | Exact upstream release license files, including transitive vendored code | Preserve required copyright notices, license texts, attribution, and modification notices; confirm actual component/version and linked dependencies. |
+
+These are starting points, not confirmation of the licensing of a particular compiled artifact. For GPL/LGPL distribution guidance see the [GNU licensing FAQ](https://www.gnu.org/licenses/gpl-faq.html). Dynamic linkage alone does not discharge obligations when distributing the libraries themselves.
+
+## Release checklist (open)
+
+- [ ] Map all delivered binaries, libraries, headers, tools, data and vendored dependencies to exact upstream versions, source archives and applicable license texts.
+- [ ] Preserve full required upstream license and copyright notices in an accompanying notice bundle.
+- [ ] For applicable copyleft binaries, provide complete corresponding source, including relevant modifications and required build/install scripts, by a method allowed by the exact license version; ensure source is accessible to recipients.
+- [ ] Verify applicable relinking and replacement rights for combined LGPL works and absence of incompatible additional restrictions.
+- [ ] Verify Microsoft redistribution permission for each included Microsoft file, or remove files not authorized for redistribution.
+- [ ] Record exact source links or accompanying source assets and license evidence for each release; verify access and match to the shipped binary versions.
+- [ ] Include the author's Free Public SDK License with the release documentation, preserving third-party terms.
+- [ ] Confirm final archive and notices match the actual asset(s) before publication.
+
+No box is marked complete merely because upstream guidance is linked. If required source or notice material cannot be recovered for a component, hold or exclude that component from the public binary distribution until resolved.

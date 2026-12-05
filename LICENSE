@@ -1,30 +1,71 @@
-Proprietary Documentation License — Windows MSVC /MD Toolchain SDK (Docs Only)
+Windows MSVC /MD Toolchain SDK — Free Public SDK License
+Version 1.0
 
-Copyright (c) 2025 Justin Hoyt. All rights reserved.
+Copyright (c) 2025–2026 Justin Hoyt. All rights reserved except as expressly granted below.
 
-This repository contains documentation, marketing text, and metadata only (the “Docs”).
-No source code, build scripts, or binaries are licensed here. This is not an open-source
-license.
+1. Scope and ownership
 
-You MAY:
-• Read and browse this repository.
-• Link to it.
-• Quote brief excerpts of the Docs (<= 200 words per page) with attribution and a link.
+This license applies only to the original documentation, integration materials,
+build configurations, scripts, and other original SDK material owned by Justin
+Hoyt and expressly released under these terms ("Author Materials"). It does not
+claim ownership of third-party libraries, tools, source code, binaries, or
+other material, or of independently developed user applications. No ownership
+or copyright is transferred by this license.
 
-You MAY NOT, without prior written permission:
-• Copy, fork, mirror, modify, or redistribute the Docs or any files in this repository.
-• Create derivative works based on the Docs.
-• Use the Docs for any commercial purpose, including resale, paywalled access, or packaging
-  with any software distribution.
-• Claim endorsement or use trademarks; all trademarks remain the property of their owners.
+2. Free use
 
-No license is granted to any software artifacts (SDK binaries, install trees, or scripts).
-Access to those artifacts is sold under a separate commercial license.
+The copyright holder grants each recipient a worldwide, nonexclusive,
+royalty-free license to download, install, execute, copy for internal use,
+study, and adapt the Author Materials for personal, educational, research,
+professional, and commercial development purposes. Recipients may use the
+SDK to build, test, and distribute their own applications, including commercial
+applications, without paying a fee or royalty to the copyright holder.
+To the extent necessary, this grant permits distribution of author-owned
+runtime material incorporated into a recipient's own application, but not
+distribution of the standalone SDK as such. Third-party terms continue to apply.
 
-Third-party notices: Paid SDK bundles include third-party components under their own
-licenses; see `licenses/THIRD_PARTY.md` for the mapping and the bundles for full texts.
+3. Redistribution of Author Materials
 
-THE DOCS ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY.
+Recipients may share links to official releases. Except for the permissions in
+section 2, applicable law, GitHub's terms of service (including permitted
+in-service viewing and forking), or separate written permission from the
+copyright holder, recipients may not redistribute, mirror, sell, repackage,
+or sublicense the Author Materials as a standalone SDK, whether modified
+or unmodified. Preserve applicable copyright and license notices when
+copying Author Materials under this license. Do not misrepresent authorship
+or imply endorsement. These restrictions do not apply to third-party
+material licensed under separate terms.
+
+4. Third-party components and precedence
+
+Third-party components retain their own licenses and copyright notices.
+Their applicable licenses govern their use, copying, modification,
+linking, and redistribution, including any requirements to provide
+corresponding source, notices, or means of relinking. Nothing in this
+license adds restrictions to rights granted by those licenses or by law.
+Where a component or combined work must be licensed under upstream terms,
+those terms control to the extent required, including any applicable
+copyleft requirements. See licenses/THIRD_PARTY.md for the component
+inventory and redistribution review; consult the actual applicable
+upstream license texts and accompanying notices for binding terms.
+
+5. No warranty or support commitment
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR MATERIALS
+ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR
+ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE AUTHOR MATERIALS
+OR THEIR USE, WHETHER IN CONTRACT, TORT, OR OTHERWISE. NOTHING IN THESE
+TERMS EXCLUDES LIABILITY OR RIGHTS THAT CANNOT LAWFULLY BE EXCLUDED.
+No maintenance, security updates, compatibility guarantee, or support
+service is promised.
+
+6. Other rights
+
+Rights not expressly granted in the Author Materials are reserved.
+No trademark rights or endorsement are granted. These terms are a
+free-use license for author-owned materials, not an open-source license
+or a declaration that all components share one license.
 
 Contact: stillstanding.stillburning@gmail.com

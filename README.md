@@ -1,190 +1,91 @@
-# windows-msvc-md-toolchain-sdk
-Docs-only. Windows C/C++ linking SDK for MSVC v143 (x64): /MD aligned, static-first with a tiny declared DLL set (idn2/unistring/psl/uv; zlib optional). Includes CMake &amp; Ninja; prebuilt libs: Abseil, Protobuf/gRPC, curl+OpenSSL, zlib/zstd, Brotli, nghttp2, libssh2, libuv, libarchive, c-ares, RE2. Relocatable, dumpbin-verified. Paid access.
+# Windows MSVC /MD Toolchain SDK
 
-Windows MSVC /MD Toolchain SDK · Docs Only
+A precompiled, portable C/C++ linking SDK for Windows x64, built around MSVC v143 (Visual Studio 2022), the dynamic C runtime (`/MD`), static-first linking, and an integrated dependency stack.
 
-Type: Windows C/C++ linking SDK for MSVC v143 (VS 2022), x64
- Runtime: /MD (MultiThreadedDLL) alignment across the stack
- Packaging: Static-first libraries + clean headers with a small, declared DLL set: libidn2-0.dll, libunistring-5.dll, libpsl-5.dll, uv.dll (this edition also ships zlib.dll; zlibstatic.lib provided)
- Status: This repo is documentation only. Binaries, install trees, and scripts are offered privately.
-The 3 Guarantees
-MSVC-only & /MD-aligned — no /MT bleed; LNK2038 minimized
+**Distribution:** free public binary distribution through [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases). This repository contains documentation; the SDK ZIP is distributed separately as a release asset. The first free binary release will appear on the Releases page once the accompanying redistribution materials are complete.
 
+## Why this exists
 
-Static-first with an explicit DLL set — DLLs for legal/technical reasons only
+Native Windows C/C++ development often involves incompatible runtime settings, linker conflicts, dependency build order, and fragmented installation trees. This SDK integrates independently maintained libraries and tools into one development environment, with a consistent `bin/`, `lib/`, `include/`, and `certs/` layout.
 
+- MSVC v143 and x64 target, with `/MD` runtime alignment as the integration policy.
+- Static-first linking, with a deliberately limited dynamic library surface and import libraries where applicable.
+- Externalized dependencies and staged builds rather than relying on a package manager at consumption time.
+- Precompiled libraries, headers and development tools; no requirement to rebuild the entire stack for ordinary use.
+- Original engineering validation using dumpbin and linker diagnostics.
 
-Reproducible & verified — dumpbin/Dependencies checks and a consistent, relocatable layout
+## Portability versus reinstallation
 
+The SDK is an already-built, integrated installation tree, intended to be extracted and used directly with a compatible Windows/MSVC environment. It does not require developers to recreate the original build environment or reinstall every dependency merely to link against the supplied libraries.
 
-Why this exists
-Windows C++ teams lose days to /MT vs /MD mismatches, hidden in-tree builds, and DLL creep. This SDK is a drop-in linking stack: unzip → point CMake at bin/, lib/, include/ → link. No vcpkg/Conan required.
- Not a compiler or cross-compiler. You bring MSVC v143 and a Windows 10+ SDK; this provides the libraries, headers, and tools that link cleanly together under /MD.
-Why it’s different
-/MD runtime alignment verified with dumpbin + link diagnostics
+The original build and installation configurations are a separate matter. Reconfiguring, regenerating, rebuilding, or reinstalling individual components may require changing absolute paths and installation prefixes associated with the original build environment. Generated installation metadata is not a universally relocatable build recipe.
 
+Some component-specific consumer metadata and runtime resources may also require local configuration (for example, pkg-config prefixes and certificate paths). The original author's development environment was validated; universal clean-machine operation of every included executable and optional component has not been independently established. This is not a claim that the precompiled SDK must be rebuilt before use.
 
-Static libraries + clean headers for drop-in CI and reproducible builds
+## Included tools
 
+| Area | Tools |
+| --- | --- |
+| Build | CMake (cmake, ctest, cpack), Ninja |
+| Protocol Buffers / gRPC | protoc, grpc_cpp_plugin and additional language plugins |
+| Network / crypto | curl, openssl |
+| Compression | xz, xzdec |
+| Assembly / generation | NASM, re2c |
+| Scripting | CPython x64 and standard library |
 
-Dependencies externalized — no hidden in-tree builds
+## Included libraries and headers
 
+| Area | Components |
+| --- | --- |
+| Core / compression / parsing | Abseil, Brotli, bzip2, Expat, XZ/LZMA, zlib, Zstandard |
+| Networking / HTTP / crypto | c-ares, nghttp2, libssh2, OpenSSL, libcurl |
+| Event / filesystem / archive | libuv, libarchive |
+| Google stack | Protocol Buffers, gRPC, RE2 |
+| Character sets / IDN / PSL | libiconv, libidn2, libpsl, libunistring |
+| Testing | GoogleTest / GoogleMock, including configurations with and without Abseil integration |
 
-Relocatable layout: bin/, lib/, include/, certs/
+The original integration includes static libraries and headers as well as import libraries for supplied DLLs. The original design minimizes dynamic linking, but the archive also contains DLLs for UTF-8 range/validity and Zstandard, libpsl aliases, OpenSSL providers, and the separate CPython runtime. See [compatibility and archive details](docs/COMPATIBILITY.md) for exact observed top-level DLL names and known dependency requirements. The original archive does not include `libiconv-2.dll` or `libintl-8.dll`; affected import chains must resolve them separately.
 
+## Requirements
 
-Built with CMake + Ninja and validated end-to-end
-What’s in the private bundle
-Tools (bin/)
-CMake: cmake.exe, ctest.exe, cpack.exe
+- Windows x64 (Windows 10/11 target).
+- Visual Studio 2022 / MSVC v143 and a compatible Windows SDK for compiling and linking consumer applications.
+- Appropriate [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) for applications requiring the dynamic CRT.
+- Use `/MD` consistently when linking against the SDK's release libraries.
 
+The SDK is not a compiler or a replacement for the Windows SDK. No vcpkg or Conan installation is required for normal consumption of the included precompiled libraries.
 
-Ninja: ninja.exe
+## Getting started
 
+1. Download the SDK archive from [Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases) once published. Select the separately attached `SDK.zip`, not GitHub's automatically generated source-code ZIP.
+2. Extract it to a directory of your choice.
+3. Open a Visual Studio x64 developer command prompt.
+4. Configure your project with the SDK's include and library directories and use the bundled tools as needed.
+5. Where a component provides CMake package configuration files, add the SDK root to `CMAKE_PREFIX_PATH` and use the appropriate `find_package(... CONFIG)` calls. For direct linking, select the appropriate static or import libraries.
+6. Deploy required runtime DLLs with your application and configure component-specific resource paths as needed.
 
-Protocol Buffers & gRPC:
- protoc.exe, grpc_cpp_plugin.exe, grpc_csharp_plugin.exe, grpc_node_plugin.exe,
- grpc_objective_c_plugin.exe, grpc_php_plugin.exe, grpc_python_plugin.exe, grpc_ruby_plugin.exe
+### HTTPS and certificates
 
+The original layout includes a CA certificate bundle under `certs/`. Configure the certificate path for your installation when using curl or OpenSSL, e.g. `CURL_CA_BUNDLE`, `SSL_CERT_FILE`, or libcurl's `CURLOPT_CAINFO` / `CURLOPT_CAPATH`. Review certificate freshness before production use.
 
-OpenSSL: openssl.exe
+## Licensing and attribution
 
+The SDK is intended for free public distribution under the [Free Public SDK License](LICENSE), Version 1.0, for the author's original materials. Personal, educational, research, and commercial development are permitted without royalties to the author, including distribution of independently developed applications. Standalone redistribution, mirroring or resale of author-owned SDK materials requires permission except as expressly allowed by the license or law.
 
-cURL: curl.exe
+The bundled libraries and tools remain separately licensed. The author does not claim ownership of upstream components or impose additional restrictions on upstream license rights. See the [third-party inventory and redistribution review](licenses/THIRD_PARTY.md). The binary release remains pending completion of applicable notice and source-distribution obligations.
 
+## Support and feedback
 
-XZ/LZMA: xz.exe, xzdec.exe
-
-
-Assembler / Generator: nasm.exe, re2c.exe
-
-
-CPython (x64): python.exe (+ stdlib; built from PCbuild\amd64)
-
-
-All tools are built for MSVC v143 (VS 2022), x64, and aligned to /MD.
-Libraries (lib/ + include/)
-Core / Compression / Parsing: abseil, brotli, bzip2, expat, xz/lzma, zlib, libzstd
-
-
-Networking / HTTP / Crypto: c-ares, nghttp2, libssh2, OpenSSL 3, curl
-
-
-Event / FS / Archive: libuv, libarchive
-
-
-Google stack: protobuf, gRPC, RE2
-
-
-Charsets / IDN / PSL: libiconv, libidn2, libpsl, libunistring
-
-
-Testing: gtest/gmock (without Abseil) and gtest/gmock (with Abseil integrated)
-
-
-Policy: /MD (MultiThreadedDLL) across the stack; static-first delivery (static .lib + headers), with import .lib provided wherever a DLL is supplied.
-Declared DLL set (present in bin/)
-Small, explicit dynamic surface shipped by design:
-libidn2-0.dll
-
-
-libunistring-5.dll
-
-
-libpsl-5.dll
-
-
-uv.dll
-
-
-zlib.dll (static zlibstatic.lib also included)
-
-
-All other listed libraries are provided as static .lib (with headers). Import libraries for the above DLLs are present in lib/.
-
-Requirements
-Windows 10/11 (x64)
-
-
-MSVC v143 (Visual Studio 2022) and Windows 10 SDK
-
-
-VC++ Redistributable recommended for end-users (installer: VC_redist.x64.exe).
- Portable ZIPs with local CRT DLLs are possible, but the redist is preferred for security updates.
-
-
-HTTPS & certificates (curl/OpenSSL)
-Ship certs\cacert.pem (Mozilla CA bundle).
-
-
-Overrides:
-
-
-Env: CURL_CA_BUNDLE, SSL_CERT_FILE
-
-
-Build-time (curl): -DCURL_CA_BUNDLE=..., -DCURL_CA_PATH=...
-
-
-Per-app (libcurl): CURLOPT_CAINFO, CURLOPT_CAPATH
-
-
-You can use CAPATH (hashed PEM directory) or embed certs into your EXE for a single-binary workflow.
-
-
-What it is / what it isn’t
-Is
-A prebuilt, relocatable linking SDK for MSVC v143 /MD, with tools: CMake, Ninja, protoc, gRPC plugins, OpenSSL/curl, nasm, re2c, xz.
-
-
-Designed for CI, game/tool pipelines, SDK maintainers, and offline/security-sensitive environments.
-
-
-Static-first with a tiny declared DLL set and verifiable boundaries.
-
-
-Isn’t
-Not a compiler or MinGW/Clang cross-toolchain.
-
-
-Not vcpkg/Conan (no online resolution; everything is externalized).
-
-
-Not a free binary mirror — this repo is docs-only; access is paid.
-
-Licensing & attribution: 
-See licenses/THIRD_PARTY.md for the component-to-license map (full license texts ship inside the paid SDK). For LGPL/GPL–touched components such as libidn2 and libunistring, I do not statically link them in proprietary targets; they are shipped as DLLs with import libs or omitted entirely depending on edition/SKU.
-
-
-## Access & support
-
-**Access to binaries, install trees, and build scripts is paid.**  
-Contact: **stillstanding.stillburning@gmail.com**  
-*A Gumroad store page is coming soon; the purchase link will be added here when live.*
-
-- **Public Q&A:** [Discussions → Access Questions](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/discussions/new?category=access-questions)
-- **Formal requests (access, trials, quotes):** [Open an Access request](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/issues/new?template=access-request.yml)
-- **Private or sensitive topics (pricing, invoices, security reviews):** email is preferred.
-
----
+See [SUPPORT.md](SUPPORT.md), [compatibility and usage details](docs/COMPATIBILITY.md), and [release notes](RELEASE_NOTES.md). Questions about linking, dependency integration, portability, and rebuilding are welcome.
 
 ## FAQ
 
-**Q: Is this vcpkg/Conan?**  
-**A:** No. It’s a prebuilt, reproducible **/MD** linking SDK you unzip and use.  
-In SKUs that include export files, set `CMAKE_PREFIX_PATH` and use `find_package(... CONFIG)`.
+**Is this a package manager?** No. It is an integrated, precompiled SDK.
 
-**Q: Does it include a compiler?**  
-**A:** No. You bring **MSVC v143 (VS 2022)** and the **Windows 10+ SDK**.
+**Does it include a compiler?** No. Supply MSVC v143 and the Windows SDK.
 
-**Q: /MT support?**  
-**A:** A separate **/MT** edition is available on special request; it must be built and will take time.
+**Do I have to rebuild the libraries to use them?** No, the intended workflow is to consume the installed artifacts. Rebuilding or reinstalling the original dependencies is a separate workflow that may require adjusting absolute paths.
 
-**Q: End-user runtime?**  
-**A:** Prefer the official **VC++ Redistributable** for security updates.  
-Portable ZIPs with local CRT DLLs are also supported for no-installer workflows.
+**Does it support /MT?** This distribution targets /MD. An /MT build is not included as a supported edition.
 
-**Q: Which DLLs am I expected to ship?**  
-**A:** Only the declared set (e.g., `libidn2-0.dll`, `libunistring-5.dll`, `libpsl-5.dll`, `uv.dll`; optional `zlib.dll` if you choose DLL for zlib).  
-Everything else links static by default. Import libs for these DLLs are in `lib/`.
-
+**Is this an open-source release?** The author's original materials are licensed for free use, not under an open-source license. Bundled upstream components retain their own open-source or other applicable licenses.

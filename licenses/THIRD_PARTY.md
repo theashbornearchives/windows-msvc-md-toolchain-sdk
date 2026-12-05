@@ -94,3 +94,7 @@ Primary references: [GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html), [GPLv3
 - [ ] Confirm final archive and notices match the actual asset(s) before publication.
 
 See [UPSTREAM_SOURCES.md](UPSTREAM_SOURCES.md) for component source discovery locations. No upstream obligation is marked complete merely because guidance or a source URL is recorded. If required source or notice material cannot be recovered for a component, hold or exclude that component from the public binary distribution until resolved.
+
+## Retrieved upstream license files
+
+See the [version-tagged upstream license collection](upstream/README.md) for original texts collected from upstream, verified Git blob identifiers, and remaining local evidence requirements. This supplements the embedded notices and does not by itself satisfy all applicable source-distribution obligations.

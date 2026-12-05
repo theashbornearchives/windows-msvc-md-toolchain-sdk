@@ -1,27 +1,30 @@
-# windows-msvc-md-toolchain-sdk
-Docs-only. Windows C/C++ linking SDK for MSVC v143 (x64): /MD aligned, static-first with a tiny declared DLL set (idn2/unistring/psl/uv; zlib optional). Includes CMake &amp; Ninja; prebuilt libs: Abseil, Protobuf/gRPC, curl+OpenSSL, zlib/zstd, Brotli, nghttp2, libssh2, libuv, libarchive, c-ares, RE2. Relocatable, dumpbin-verified. Paid access.
+# Windows MSVC /MD Toolchain SDK
 
-Windows MSVC /MD Toolchain SDK · Docs Only
+A Windows x64 C/C++ linking SDK designed for MSVC v143 (Visual Studio 2022), dynamic CRT alignment (`/MD`), and static-first dependency integration.
 
-Type: Windows C/C++ linking SDK for MSVC v143 (VS 2022), x64
- Runtime: /MD (MultiThreadedDLL) alignment across the stack
- Packaging: Static-first libraries + clean headers with a small, declared DLL set: libidn2-0.dll, libunistring-5.dll, libpsl-5.dll, uv.dll (this edition also ships zlib.dll; zlibstatic.lib provided)
- Status: This repo is documentation only. Binaries, install trees, and scripts are offered privately.
-The 3 Guarantees
-MSVC-only & /MD-aligned — no /MT bleed; LNK2038 minimized
+## Public distribution transition
+
+The project is transitioning from private commercial distribution to a planned free public SDK release. **The binary download is not yet published.** The release will be provided through [GitHub Releases](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases) after packaging, redistribution, and compatibility checks. The existing repository license remains in effect pending explicit licensing updates; this announcement does not grant new redistribution rights.
+
+Type: Windows C/C++ linking SDK for MSVC v143 (VS 2022), x64  
+Runtime target: /MD (MultiThreadedDLL)  
+Packaging target: static-first libraries and headers, with an explicitly documented DLL dependency set.
+
+## Engineering design goals
+MSVC-oriented /MD alignment — minimize runtime conflicts and LNK2038 errors
 
 
 Static-first with an explicit DLL set — DLLs for legal/technical reasons only
 
 
-Reproducible & verified — dumpbin/Dependencies checks and a consistent, relocatable layout
+Reproducible builds and relocatability — goals subject to clean-machine validation
 
 
 Why this exists
 Windows C++ teams lose days to /MT vs /MD mismatches, hidden in-tree builds, and DLL creep. This SDK is a drop-in linking stack: unzip → point CMake at bin/, lib/, include/ → link. No vcpkg/Conan required.
- Not a compiler or cross-compiler. You bring MSVC v143 and a Windows 10+ SDK; this provides the libraries, headers, and tools that link cleanly together under /MD.
+ Not a compiler or cross-compiler. You bring MSVC v143 and a Windows 10+ SDK; this provides the libraries, headers, and tools intended to link together under /MD.
 Why it’s different
-/MD runtime alignment verified with dumpbin + link diagnostics
+/MD runtime alignment assessed with dumpbin and link diagnostics
 
 
 Static libraries + clean headers for drop-in CI and reproducible builds
@@ -33,8 +36,8 @@ Dependencies externalized — no hidden in-tree builds
 Relocatable layout: bin/, lib/, include/, certs/
 
 
-Built with CMake + Ninja and validated end-to-end
-What’s in the private bundle
+Built with CMake + Ninja; public-release validation remains in progress
+What’s in the original SDK bundle
 Tools (bin/)
 CMake: cmake.exe, ctest.exe, cpack.exe
 
@@ -62,7 +65,7 @@ Assembler / Generator: nasm.exe, re2c.exe
 CPython (x64): python.exe (+ stdlib; built from PCbuild\amd64)
 
 
-All tools are built for MSVC v143 (VS 2022), x64, and aligned to /MD.
+The SDK targets MSVC v143 (VS 2022), x64 and /MD; individual bundled tools and libraries require component-level verification.
 Libraries (lib/ + include/)
 Core / Compression / Parsing: abseil, brotli, bzip2, expat, xz/lzma, zlib, libzstd
 
@@ -100,7 +103,7 @@ uv.dll
 zlib.dll (static zlibstatic.lib also included)
 
 
-All other listed libraries are provided as static .lib (with headers). Import libraries for the above DLLs are present in lib/.
+Static libraries and import libraries are included. The complete runtime dependency closure will be documented before release.
 
 Requirements
 Windows 10/11 (x64)
@@ -134,7 +137,7 @@ You can use CAPATH (hashed PEM directory) or embed certs into your EXE for a sin
 
 What it is / what it isn’t
 Is
-A prebuilt, relocatable linking SDK for MSVC v143 /MD, with tools: CMake, Ninja, protoc, gRPC plugins, OpenSSL/curl, nasm, re2c, xz.
+A prebuilt linking SDK designed for relocatability for MSVC v143 /MD, with tools: CMake, Ninja, protoc, gRPC plugins, OpenSSL/curl, nasm, re2c, xz.
 
 
 Designed for CI, game/tool pipelines, SDK maintainers, and offline/security-sensitive environments.
@@ -150,41 +153,42 @@ Not a compiler or MinGW/Clang cross-toolchain.
 Not vcpkg/Conan (no online resolution; everything is externalized).
 
 
-Not a free binary mirror — this repo is docs-only; access is paid.
+Not a compiler distribution or an upstream package mirror. Free binary distribution is planned.
 
-Licensing & attribution: 
-See licenses/THIRD_PARTY.md for the component-to-license map (full license texts ship inside the paid SDK). For LGPL/GPL–touched components such as libidn2 and libunistring, I do not statically link them in proprietary targets; they are shipped as DLLs with import libs or omitted entirely depending on edition/SKU.
+## Licensing and attribution
 
+Third-party components retain their respective licenses. A component inventory, required notices, and any applicable source-distribution obligations will be reconciled before distributing the binary archive. The current documentation license is unchanged until a replacement is adopted.
 
-## Access & support
+## Access and support
 
-**Access to binaries, install trees, and build scripts is paid.**  
-Contact: **stillstanding.stillburning@gmail.com**  
-*A Gumroad store page is coming soon; the purchase link will be added here when live.*
+The public binary release is being prepared. Follow this repository or its [Releases page](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/releases) for availability. Feedback on dependency integration, build configuration, and documentation is welcome.
 
-- **Public Q&A:** [Discussions → Access Questions](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/discussions/new?category=access-questions)
-- **Formal requests (access, trials, quotes):** [Open an Access request](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/issues/new?template=access-request.yml)
-- **Private or sensitive topics (pricing, invoices, security reviews):** email is preferred.
+## Release validation
+
+- Verify runtime DLL dependency closure on a clean Windows environment.
+- Review redistribution obligations and aggregate third-party notices.
+- Review security freshness and private build-path information.
+- Document toolchain prerequisites, exact component versions, and consumer build examples.
+- Publish the approved release archive with a SHA-256 checksum.
 
 ---
 
 ## FAQ
 
 **Q: Is this vcpkg/Conan?**  
-**A:** No. It’s a prebuilt, reproducible **/MD** linking SDK you unzip and use.  
+**A:** No. It’s a prebuilt **/MD** linking SDK designed for a simple unzip-and-use workflow.  
 In SKUs that include export files, set `CMAKE_PREFIX_PATH` and use `find_package(... CONFIG)`.
 
 **Q: Does it include a compiler?**  
 **A:** No. You bring **MSVC v143 (VS 2022)** and the **Windows 10+ SDK**.
 
 **Q: /MT support?**  
-**A:** A separate **/MT** edition is available on special request; it must be built and will take time.
+**A:** This release targets /MD; an /MT edition is not part of the planned initial release.
 
 **Q: End-user runtime?**  
 **A:** Prefer the official **VC++ Redistributable** for security updates.  
-Portable ZIPs with local CRT DLLs are also supported for no-installer workflows.
+Any local CRT deployment must comply with the applicable Microsoft redistribution terms and be tested.
 
 **Q: Which DLLs am I expected to ship?**  
-**A:** Only the declared set (e.g., `libidn2-0.dll`, `libunistring-5.dll`, `libpsl-5.dll`, `uv.dll`; optional `zlib.dll` if you choose DLL for zlib).  
-Everything else links static by default. Import libs for these DLLs are in `lib/`.
+**A:** The intended set includes `libidn2-0.dll`, `libunistring-5.dll`, `libpsl-5.dll`, `uv.dll`, and optionally `zlib.dll`. The final runtime dependency list will be verified and published with the release.
 

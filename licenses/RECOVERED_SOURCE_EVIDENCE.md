@@ -23,6 +23,9 @@ The DLLs contain MSYS2 GCC 14.2.0 compiler identifiers and UCRT imports. Their P
 
 libidn2 PE timestamp: 2025-04-11 13:17:21 UTC; UCRT64 package listed 2025-04-11 13:23 UTC. libunistring PE timestamp: 2024-12-31 18:10:31 UTC; UCRT64 package listed 2024-12-31 18:34 UTC. Compare extracted DLL SHA-256 against the SDK before designating exact corresponding source. Retain the package recipes, patches and applicable notices; distinguish import-library generation from underlying library builds.
 
+### Import-library distinction
+The SDK libidn2.lib contains 25 ordinary AMD64 COFF import objects, all with .idata sections, and identifies libidn2-0.dll. The SDK libunistring.lib contains 783 such AMD64 import objects, all with .idata sections, and identifies libunistring-5.dll. These are import-library artifacts, not evidence of static copies of the two upstream implementations. The supplied DLLs still carry their own redistribution requirements; other static-linked combinations require separate review.
+
 ## Remaining publication gates
 - Verify exact MSYS2 package members and retain source packages or provide equivalent source access under applicable licenses.
 - Incorporate collected upstream notices, including the recovered original Brotli/RE2 notices, and reconcile transitive license coverage and applicable relinking/combined-work provisions. Do not assert a comprehensive clearance from a source inventory.

@@ -21,9 +21,9 @@ This index identifies upstream projects and the version evidence recovered from 
 | CPython | 3.10.13 | [CPython](https://www.python.org/downloads/source/) |
 | libarchive | 3.8.1 | [libarchive](https://github.com/libarchive/libarchive/releases) |
 | Expat | 2.7.1 | [libexpat](https://github.com/libexpat/libexpat/releases) |
-| libiconv | 1.17 | [GNU archive directory](https://ftp.gnu.org/gnu/libiconv/) |
-| libidn2 | 2.3.8 | [GNU Libidn](https://www.gnu.org/software/libidn/) |
-| libunistring | 1.3 | [GNU archive directory](https://ftp.gnu.org/gnu/libunistring/) |
+| libiconv | Compiled 1.18; legacy public header 1.17 | [Windows port](https://github.com/pffang/libiconv-for-Windows) 1.18-eed6782; recovered original source/project evidence |
+| libidn2 | 2.3.8 | [MSYS2 2.3.8-2 candidate source](https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-2.src.tar.zst) |
+| libunistring | 1.3 | [MSYS2 1.3-1 candidate source](https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.3-1.src.tar.zst) |
 | libpsl | 0.21.5 | [libpsl](https://github.com/rockdaboot/libpsl/releases) |
 | RE2 | Not established | [RE2](https://github.com/google/re2) |
 | Brotli | Not established | [Brotli](https://github.com/google/brotli) |
@@ -38,3 +38,5 @@ This index identifies upstream projects and the version evidence recovered from 
 The GNU source archive indexes and project sites help locate candidate upstream versions. A candidate source archive is not necessarily the complete corresponding source for a locally configured or modified build. See [GNU license guidance](https://www.gnu.org/licenses/gpl-faq.html) and [third-party requirements](THIRD_PARTY.md). In particular, source obligations may require providing the actual modifications, build and installation scripts, and appropriate relinking information; comply with the applicable license version and method of distribution. The upstream project links are navigation references, not a comprehensive verified set of exact source archives.
 
 The author-owned integration work is governed separately by the [Free Public SDK License](../LICENSE); nothing here restricts rights under an upstream license.
+
+See [recovered source evidence](RECOVERED_SOURCE_EVIDENCE.md) for the December 6 source identity comparison and remaining package verification.

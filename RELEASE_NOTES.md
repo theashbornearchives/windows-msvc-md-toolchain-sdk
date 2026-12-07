@@ -29,3 +29,7 @@ Using the installed artifacts is distinct from regenerating the original build a
 Author-owned materials are covered by the [Free Public SDK License](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/blob/main/LICENSE), Version 1.0, permitting free personal and commercial development while reserving standalone redistribution rights. Third-party components retain their respective licenses and rights. Complete the applicable redistribution notices, corresponding-source requirements and other obligations documented in [third-party license and source requirements](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/blob/main/licenses/THIRD_PARTY.md) before attaching the public asset.
 
 See the [README](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/blob/main/README.md) for component inventory and usage. Feedback and reproducible technical reports are welcome.
+
+### Licensing status before publication
+
+Exact historical MSYS2 source packages and the matching Mozilla certificate source have been recovered; the original local XZ/libiconv sources and notices are included in a consolidated licensing candidate. This release description must not be used to represent an approved public binary until the remaining conditions documented in [release compliance](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/blob/main/licenses/RELEASE_COMPLIANCE.md) have been resolved. The original SDK is unchanged.

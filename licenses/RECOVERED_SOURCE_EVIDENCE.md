@@ -13,21 +13,21 @@ The recovered original tarball contains 632 regular files. The recovered source 
 - Added: cmake/msinttypes/inttypes.h; cmake/msinttypes/stdint.h.
 - Recovered build cache records Release, Ninja, BUILD_SHARED_LIBS=OFF, /MD, and XZ_NLS=OFF. The actual source tree and build metadata must accompany covered binaries as required by applicable licenses. Preserve original XZ licensing and document local modifications.
 
-### MSYS2 UCRT64 candidate packages
-The DLLs contain MSYS2 GCC 14.2.0 compiler identifiers and UCRT imports. Their PE timestamps align closely with the following archived package versions. Package listings were verified; downloaded member bytes have not yet been compared because direct package retrieval was unavailable in the working environment.
+### MSYS2 UCRT64 packages — exact DLL member hashes verified
+The DLLs contain MSYS2 GCC 14.2.0 compiler identifiers and UCRT imports. Their PE timestamps align closely with the following archived package versions. Both downloaded package DLL members matched the SHA-256 values measured from the original SDK in GitHub Actions run 47742485819. The nested source archive hashes also matched their original PKGBUILD values. See [release compliance](RELEASE_COMPLIANCE.md) for source hashes and receipts.
 
 | Component | Candidate binary package | Candidate source package | SDK DLL SHA-256 |
 | --- | --- | --- | --- |
 | libidn2 2.3.8 | [2.3.8-2 UCRT64](https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libidn2-2.3.8-2-any.pkg.tar.zst) | [2.3.8-2 source](https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-2.src.tar.zst) | `e2e96a13357c6a30ca16c027f594f376871e1d8c760b19c632c4d16660a06ce3` |
 | libunistring 1.3 | [1.3-1 UCRT64](https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libunistring-1.3-1-any.pkg.tar.zst) | [1.3-1 source](https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.3-1.src.tar.zst) | `2fd22f7d04bfa8ee8614e0f2445265df3dceb9bf32021c826a72f53ee693cf3e` |
 
-libidn2 PE timestamp: 2025-04-11 13:17:21 UTC; UCRT64 package listed 2025-04-11 13:23 UTC. libunistring PE timestamp: 2024-12-31 18:10:31 UTC; UCRT64 package listed 2024-12-31 18:34 UTC. Compare extracted DLL SHA-256 against the SDK before designating exact corresponding source. Retain the package recipes, patches and applicable notices; distinguish import-library generation from underlying library builds.
+libidn2 PE timestamp: 2025-04-11 13:17:21 UTC; UCRT64 package listed 2025-04-11 13:23 UTC. libunistring PE timestamp: 2024-12-31 18:10:31 UTC; UCRT64 package listed 2024-12-31 18:34 UTC. Both extracted DLL SHA-256 values have now been matched against the SDK. Retain the package recipes, patches and applicable notices; distinguish import-library generation from underlying library builds.
 
 ### Import-library distinction
 The SDK libidn2.lib contains 25 ordinary AMD64 COFF import objects, all with .idata sections, and identifies libidn2-0.dll. The SDK libunistring.lib contains 783 such AMD64 import objects, all with .idata sections, and identifies libunistring-5.dll. These are import-library artifacts, not evidence of static copies of the two upstream implementations. The supplied DLLs still carry their own redistribution requirements; other static-linked combinations require separate review.
 
 ## Remaining publication gates
-- Verify exact MSYS2 package members and retain source packages or provide equivalent source access under applicable licenses.
+- Exact MSYS2 package members and source tarball checksums verified; attach the verified source packages and applicable notices to the actual release.
 - Incorporate collected upstream notices, including the recovered original Brotli/RE2 notices, and reconcile transitive license coverage and applicable relinking/combined-work provisions. Do not assert a comprehensive clearance from a source inventory.
 - Confirm Microsoft redistribution authorization for the two CPython runtime DLLs (14.29.30157.0) under the applicable license terms. See [Visual Studio 2019 REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2019/redistribution), [Visual Studio 2022 REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) and [Microsoft redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files). Inclusion in a REDIST list does not establish an individual's authorization.
 - Attach actual verified source/notice materials to the binary release, check hashes, and retain the original author's license only for author-owned materials.

@@ -41,3 +41,7 @@ The repository About settings and release asset publication are separate from th
 ## License collection status
 
 The [upstream license collection](../licenses/upstream/README.md) and [source delivery requirements](../licenses/SOURCE_DELIVERY.md) record retrieved texts and remaining original-build evidence. The [local inventory script](../tools/Collect-SdkLicensingEvidence.ps1) is read-only and its output must be reviewed before sharing. It does not certify compliance.
+
+## December 6 source recovery checkpoint
+
+The maintainer supplied the selected source and build evidence. Do not repeat the extraction. See [recovered source evidence](../licenses/RECOVERED_SOURCE_EVIDENCE.md) for the candidate source companion, corrected libiconv version, complete XZ comparison and historical MSYS2 package candidates. Before publication complete package-member matching, remaining license/combined-work requirements and Microsoft redistribution authorization. The original SDK.zip is unchanged and the release asset remains pending.

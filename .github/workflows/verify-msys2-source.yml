@@ -29,9 +29,34 @@ jobs:
             curl --fail --location --retry 2 --max-time 100 "$source_url.sig" -o "evidence/$source.sig"
             tar --zstd -tf "evidence/$source" > "evidence/$component-source-members.txt"
             tar --zstd -xOf "downloads/$binary" .PKGINFO > "evidence/$component-PKGINFO.txt"
-            tar --zstd -tf "downloads/$binary" | grep -E '^([.]/)?ucrt64/share/licenses/.+[^/]$' > "evidence/$component-notice-members.txt"
-            mkdir -p "evidence/$component-notices"
-            tar --zstd -xf "downloads/$binary" -C "evidence/$component-notices" -T "evidence/$component-notice-members.txt"
+            tar --zstd -tf "downloads/$binary" > "evidence/$component-binary-members.txt"
+            grep -Ei '(^|/)(licenses?|copying|copyright|notice)(/|[._-]|$)' "evidence/$component-binary-members.txt" | grep -v '/
+            printf '%s\t%s\t%s\t%s\n' "$component" "$binary_url" "$source_url" "$expected" >> evidence/DLL-MATCHES.tsv
+            sha256sum "downloads/$binary" >> evidence/BINARY-PACKAGE-SHA256SUMS.txt
+          done <<'PACKAGES'
+          libidn2 2.3.8-2 libidn2-0.dll e2e96a13357c6a30ca16c027f594f376871e1d8c760b19c632c4d16660a06ce3
+          libunistring 1.3-1 libunistring-5.dll 2fd22f7d04bfa8ee8614e0f2445265df3dceb9bf32021c826a72f53ee693cf3e
+          PACKAGES
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          printf '%s\n' 'Both archived binary member hashes matched the recorded original SDK DLL hashes. Source package signatures were downloaded, not cryptographically verified. Source contents and applicable redistribution obligations still require review.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain verification evidence (not a release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: msys2-source-verification
+          path: evidence/
+          retention-days: 30
+ > "evidence/$component-notice-members.txt" || true
+            if test -s "evidence/$component-notice-members.txt"; then
+              mkdir -p "evidence/$component-notices"
+              tar --zstd -xf "downloads/$binary" -C "evidence/$component-notices" -T "evidence/$component-notice-members.txt"
+            else
+              echo "No separate notice members found in $binary; inspect corresponding source and collected upstream notices"
+            fi
+            echo "Source package members:"
+            cat "evidence/$component-source-members.txt"
+            echo "Package metadata:"
+            cat "evidence/$component-PKGINFO.txt"
+            sha256sum "evidence/$source"
             printf '%s\t%s\t%s\t%s\n' "$component" "$binary_url" "$source_url" "$expected" >> evidence/DLL-MATCHES.tsv
             sha256sum "downloads/$binary" >> evidence/BINARY-PACKAGE-SHA256SUMS.txt
           done <<'PACKAGES'

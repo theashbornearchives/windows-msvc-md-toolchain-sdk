@@ -22,8 +22,8 @@ This index identifies upstream projects and the version evidence recovered from 
 | libarchive | 3.8.1 | [libarchive](https://github.com/libarchive/libarchive/releases) |
 | Expat | 2.7.1 | [libexpat](https://github.com/libexpat/libexpat/releases) |
 | libiconv | Compiled 1.18; legacy public header 1.17 | [Windows port](https://github.com/pffang/libiconv-for-Windows) 1.18-eed6782; recovered original source/project evidence |
-| libidn2 | 2.3.8 | [MSYS2 2.3.8-2 candidate source](https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-2.src.tar.zst) |
-| libunistring | 1.3 | [MSYS2 1.3-1 candidate source](https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.3-1.src.tar.zst) |
+| libidn2 | 2.3.8 | [MSYS2 2.3.8-2 verified source package](https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-2.src.tar.zst) |
+| libunistring | 1.3 | [MSYS2 1.3-1 verified source package](https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.3-1.src.tar.zst) |
 | libpsl | 0.21.5 | [libpsl](https://github.com/rockdaboot/libpsl/releases) |
 | RE2 | Not established | [RE2](https://github.com/google/re2) |
 | Brotli | Not established | [Brotli](https://github.com/google/brotli) |

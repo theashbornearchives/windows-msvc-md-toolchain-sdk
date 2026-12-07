@@ -25,7 +25,7 @@ This inventory records observed components and known redistribution requirements
 | Abseil | 20250512.1 (LTS header macros) |
 | libarchive | 3.8.1 (archive.h) |
 | Expat | 2.7.1 (expat.h) |
-| libiconv | 1.17 (iconv.h) |
+| libiconv | 1.18 (compiled COFF symbol); legacy 1.17 macro in shipped iconv.h |
 | libidn2 | 2.3.8 (idn2.h) |
 | libunistring | 1.3 (unistring/version.h) |
 | libpsl | 0.21.5 (libpsl.h) |
@@ -106,3 +106,7 @@ See the [version-tagged upstream license collection](upstream/README.md) for ori
 ## Source delivery and owner evidence
 
 See [SOURCE_DELIVERY.md](SOURCE_DELIVERY.md) for version-specific upstream source archive candidates and the remaining original-build evidence. See [upstream/README.md](upstream/README.md) for the reconciled license collection. The repository is not a complete corresponding-source distribution until source identity, actual modifications and required build/install instructions are confirmed.
+
+## December 6 source recovery
+
+See [recovered source evidence](RECOVERED_SOURCE_EVIDENCE.md) for recovered Windows port sources, XZ local modifications, exact MSYS2 candidate sources and source companion status. The earlier header-only libiconv identification is superseded by the compiled-library version symbol. Original Brotli and RE2 license files were also recovered. Remaining obligations are not marked complete until verified.

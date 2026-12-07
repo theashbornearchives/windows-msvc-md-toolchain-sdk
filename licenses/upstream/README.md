@@ -65,3 +65,7 @@ These are supplemental references only; compare with the actual source trees bef
 - Supply required notices and complete corresponding source under an applicable distribution method alongside the public binary.
 
 See [third-party requirements](../THIRD_PARTY.md). No comprehensive licensing clearance is asserted.
+
+## December 6 source recovery
+
+The original Brotli and RE2 source-tree license files and the libiconv 1.18 Windows port license materials were recovered in the maintainer's review archive. The previously collected libiconv 1.17 texts remain historical reference material, not the sole version identification. See [recovered source evidence](../RECOVERED_SOURCE_EVIDENCE.md) for the actual compiled-version correction and candidate companion asset. The companion has not been published; remaining notice, corresponding-source and redistribution obligations are still tracked.

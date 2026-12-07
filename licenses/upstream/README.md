@@ -69,3 +69,20 @@ See [third-party requirements](../THIRD_PARTY.md). No comprehensive licensing cl
 ## December 6 source recovery
 
 The original Brotli and RE2 source-tree license files and the libiconv 1.18 Windows port license materials were recovered in the maintainer's review archive. The previously collected libiconv 1.17 texts remain historical reference material, not the sole version identification. See [recovered source evidence](../RECOVERED_SOURCE_EVIDENCE.md) for the actual compiled-version correction and candidate companion asset. The companion has not been published; remaining notice, corresponding-source and redistribution obligations are still tracked.
+
+## December 6 dependency notice supplement
+
+The original 37 indexed Git blob SHAs were read back and matched. Additional notices collected from version-tagged sources:
+
+| File | Source blob SHA |
+| --- | --- |
+| [data/MPL-2.0.txt](data/MPL-2.0.txt) | `ee6256cdb62a765749a71aae3abea32884301cd1` |
+| [tcl/core-8-6-12/license.terms](tcl/core-8-6-12/license.terms) | `d8049cd9e7ca055f7e584a76f88861a294b30c9c` |
+| [tk/core-8-6-12/license.terms](tk/core-8-6-12/license.terms) | `01264352c87ca7e34771bd1ee18bed5201ef139f` |
+| [expat/R_2_5_0/expat/COPYING](expat/R_2_5_0/expat/COPYING) | `ce9e5939291e45f9633f540efc6ae58a26c041ef` |
+| [libffi/v3.3/LICENSE](libffi/v3.3/LICENSE) | `acb2f7a07d7c5093f258ce7f6e8711fa63e68747` |
+| [zlib/v1.2.13/LICENSE](zlib/v1.2.13/LICENSE) | `ab8ee6f71428c3e4646b12b64ad387cde33462e5` |
+| [xz/v5.2.5/COPYING](xz/v5.2.5/COPYING) | `20e60d5b2427334e1fec6701e7c5ad0da0bc8a5d` |
+| [xz/v5.2.5/COPYING.GPLv2](xz/v5.2.5/COPYING.GPLv2) | `d159169d1050894d3ea3b98e1c965c4058208fe1` |
+
+Version-specific CPython dependency observations and recipe candidates are distinguished in [release compliance](../RELEASE_COMPLIANCE.md). Exact MSYS2 2.3.8-2 and 1.3-1 source packages now recovered. The existing reference-only copies remain explicitly qualified, not upgraded by this index.

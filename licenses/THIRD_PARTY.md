@@ -110,3 +110,7 @@ See [SOURCE_DELIVERY.md](SOURCE_DELIVERY.md) for version-specific upstream sourc
 ## December 6 source recovery
 
 See [recovered source evidence](RECOVERED_SOURCE_EVIDENCE.md) for recovered Windows port sources, XZ local modifications, exact MSYS2 candidate sources and source companion status. The earlier header-only libiconv identification is superseded by the compiled-library version symbol. Original Brotli and RE2 license files were also recovered. Remaining obligations are not marked complete until verified.
+
+## Verified MSYS2 sources and expanded review
+
+See [release compliance](RELEASE_COMPLIANCE.md) for exact MSYS2 DLL package-member matches, source archive checksums, original CPython dependency license records, data attribution and Microsoft runtime evidence. The earlier package-candidate status is superseded for libidn2 and libunistring; the publication gates and other incomplete license/combined-work evidence remain binding.

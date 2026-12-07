@@ -8,6 +8,8 @@ This is the maintainer procedure for publishing the free public Windows MSVC /MD
 - [x] Technical README, release notes, support, security policy, issue form, consumer example, compatibility guidance and archive identification.
 - [x] Original archive SHA-256 verified and included in SHA256SUMS.txt.
 - [x] Existing license and attribution file inventory recorded with exact hashes and upstream source discovery locations documented.
+- [x] Exact MSYS2 DLLs and source package hashes matched, and exact historical Mozilla certificate source recovered.
+- [x] Consolidated local licensing companion assembled and hash-verified; see [release compliance](../licenses/RELEASE_COMPLIANCE.md).
 
 ## Publication requirements
 
@@ -44,4 +46,8 @@ The [upstream license collection](../licenses/upstream/README.md) and [source de
 
 ## December 6 source recovery checkpoint
 
-The maintainer supplied the selected source and build evidence. Do not repeat the extraction. See [recovered source evidence](../licenses/RECOVERED_SOURCE_EVIDENCE.md) for the candidate source companion, corrected libiconv version, complete XZ comparison and historical MSYS2 package candidates. Before publication complete package-member matching, remaining license/combined-work requirements and Microsoft redistribution authorization. The original SDK.zip is unchanged and the release asset remains pending.
+The maintainer supplied the selected source and build evidence. Do not repeat the extraction. See [recovered source evidence](../licenses/RECOVERED_SOURCE_EVIDENCE.md) for the candidate source companion, corrected libiconv version, complete XZ comparison and historical MSYS2 package candidates. Package-member matching is complete. Before publication resolve remaining combined-work, transitive-notice, Public Suffix List and Microsoft redistribution authorization requirements; see [release compliance](../licenses/RELEASE_COMPLIANCE.md). The original SDK.zip is unchanged and the release asset remains pending.
+
+## Maintainer handoff — conditional publication only
+
+Candidate assets: unchanged SDK.zip, the consolidated SDK_Licensing_Companion_Release_Candidate.zip and external SHA-256 list. The candidate filename is intentional: it is not comprehensive legal clearance. Resolve the explicit holds in RELEASE_COMPLIANCE.md before publication, then finalize the companion name and regenerate the external checksum list if any bytes or filenames change. Set the repository About metadata above, open the release creation page, select tag v1.0.0 and target main, paste the release notes, and save a draft. Upload only the approved binary and complete corresponding-source/notice companion, not the GitHub auto-generated source ZIP. Publish only after the maintainer has verified all gates, then re-download the actual assets and check hashes. The connected GitHub interface was used for repository edits and Actions, not for release/tag creation, About settings, or asset publication.

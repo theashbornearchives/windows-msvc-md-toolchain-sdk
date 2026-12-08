@@ -1,0 +1,47 @@
+name: Collect upstream combined-work source candidates
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/collect-combined-work-sources.yml'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect sources and current upstream notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/source evidence/notices
+          cp -R licenses/upstream evidence/notices/
+          cp LICENSE evidence/notices/AUTHOR-LICENSE.txt
+          python3 - <<'PY'
+          import urllib.request, hashlib, pathlib, json, tarfile
+          items = [
+              ('cmake-4.0.3.tar.gz','https://github.com/Kitware/CMake/archive/refs/tags/v4.0.3.tar.gz'),
+              ('libarchive-3.8.1.tar.gz','https://github.com/libarchive/libarchive/archive/refs/tags/v3.8.1.tar.gz'),
+              ('libpsl-0.21.5.tar.gz','https://github.com/rockdaboot/libpsl/archive/refs/tags/0.21.5.tar.gz')]
+          records=[]
+          for name,url in items:
+              out=pathlib.Path('evidence/source')/name
+              try:
+                  with urllib.request.urlopen(url,timeout=60) as r: out.write_bytes(r.read())
+                  with tarfile.open(out) as tar: count=sum(m.isfile() for m in tar)
+                  records.append({'name':name,'url':url,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'regular_members':count,'status':'upstream candidate, not matched to local build'})
+              except Exception as e:
+                  out.unlink(missing_ok=True)
+                  records.append({'name':name,'url':url,'error':str(e)})
+          pathlib.Path('evidence/SOURCE-CANDIDATES.json').write_text(json.dumps(records,indent=2)+'\n')
+          print(json.dumps(records,indent=2))
+          PY
+          git rev-parse HEAD > evidence/REPOSITORY-COMMIT.txt
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-combined-work-source-candidates
+          path: evidence
+          retention-days: 30

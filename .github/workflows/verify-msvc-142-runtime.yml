@@ -1,0 +1,68 @@
+name: Compare Microsoft VC142 runtime files
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-msvc-142-runtime.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify and extract Microsoft 14.29 runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $PWD 'runtime-evidence'
+          New-Item -ItemType Directory $out | Out-Null
+          $work = Join-Path $env:RUNNER_TEMP 'vc142-compare'
+          New-Item -ItemType Directory $work | Out-Null
+          $urls = @('https://aka.ms/vs/16/release/14.29.30157/VC_Redist.x64.exe','https://aka.ms/vs/16/release/VC_redist.x64.exe')
+          $want = @{ 'vcruntime140.dll'='270ba17bf89cc2eb6e6ce536eb78e4614ab5499f653ab7e07fe9e3d33bf3b6e3'; 'vcruntime140_1.dll'='f3754fc6ec87bcf84e05f3287b5de7bd305a30a0e1db7d478cb6353600682784' }
+          $report = @()
+          foreach ($url in $urls) {
+            $i = $report.Count
+            $root = Join-Path $work "pkg-$i"
+            New-Item -ItemType Directory $root | Out-Null
+            $exe = Join-Path $root 'vc_redist.x64.exe'
+            $entry = [ordered]@{url=$url; files=@()}
+            try {
+              Invoke-WebRequest -Uri $url -OutFile $exe
+              $signature = Get-AuthenticodeSignature $exe
+              $entry.signature = [string]$signature.Status
+              $entry.signer = $signature.SignerCertificate.Subject
+              $entry.version = (Get-Item $exe).VersionInfo.FileVersion
+              $entry.package_sha256 = (Get-FileHash $exe -Algorithm SHA256).Hash
+              if ($signature.Status -ne 'Valid' -or $entry.signer -notmatch 'Microsoft Corporation') { throw 'Installer signature did not validate as Microsoft' }
+              $extract = Join-Path $root 'extracted'
+              New-Item -ItemType Directory $extract | Out-Null
+              $dark = Get-ChildItem 'C:\Program Files (x86)' -Directory -Filter 'WiX Toolset*' -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $_.FullName 'bin\dark.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
+              if ($dark) { & $dark -nologo -x $extract $exe (Join-Path $root 'bundle.wxs') | Out-Host }
+              if (-not (Get-ChildItem $extract -Recurse -Filter '*.msi' -ErrorAction SilentlyContinue)) {
+                $proc = Start-Process $exe -ArgumentList "/layout `"$extract`" /quiet /norestart" -PassThru -Wait
+                $entry.layout_exit = $proc.ExitCode
+              }
+              $msis = @(Get-ChildItem $extract -Recurse -Filter '*.msi')
+              foreach ($msi in $msis) {
+                $target = Join-Path $root ('admin-' + $msi.BaseName)
+                New-Item -ItemType Directory -Force $target | Out-Null
+                $proc = Start-Process msiexec.exe -ArgumentList "/a `"$($msi.FullName)`" /qn TARGETDIR=`"$target`"" -Wait -PassThru
+                if ($proc.ExitCode -ne 0) { Write-Host "MSI extraction code $($proc.ExitCode): $($msi.Name)" }
+              }
+              foreach ($f in (Get-ChildItem $root -Recurse -File | Where-Object {$want.ContainsKey($_.Name)})) {
+                $h = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+                $entry.files += @{name=$f.Name;sha256=$h;match=($h -eq $want[$f.Name]);version=$f.VersionInfo.FileVersion}
+              }
+            } catch { $entry.error = $_.Exception.Message }
+            $report += [pscustomobject]$entry
+          }
+          $json = ConvertTo-Json -InputObject $report -Depth 8
+          $json | Set-Content (Join-Path $out 'microsoft-runtime-comparison.json') -Encoding UTF8
+          Write-Output $json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microsoft-runtime-comparison
+          path: runtime-evidence
+          retention-days: 30

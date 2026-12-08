@@ -86,3 +86,9 @@ The original 37 indexed Git blob SHAs were read back and matched. Additional not
 | [xz/v5.2.5/COPYING.GPLv2](xz/v5.2.5/COPYING.GPLv2) | `d159169d1050894d3ea3b98e1c965c4058208fe1` |
 
 Version-specific CPython dependency observations and recipe candidates are distinguished in [release compliance](../RELEASE_COMPLIANCE.md). Exact MSYS2 2.3.8-2 and 1.3-1 source packages now recovered. The existing reference-only copies remain explicitly qualified, not upgraded by this index.
+
+
+## December 8 attribution supplement
+- [libpsl 0.21.5 Chromium license](libpsl/0.21.5/LICENSE.chromium), exact upstream blob e29f4ffbe499f0af97f146a333eaa159ddffbb66; the shipped DAFSA generator matches the exact upstream script.
+- [CMake 4.0.3 contributor/vendor notice supplement](cmake/v4.0.3/VENDORED_NOTICES.md), 15 source texts with blob IDs. Inclusion of each vendored component in the original build is not assumed.
+- See [December 8 closure evidence](../DECEMBER_8_CLOSURE_EVIDENCE.md) for source candidates and remaining requirements.

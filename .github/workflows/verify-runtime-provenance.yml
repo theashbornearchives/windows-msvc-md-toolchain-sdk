@@ -1,0 +1,51 @@
+name: Check historical CPython runtime provenance
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-runtime-provenance.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Compare official Python Windows packages
+        shell: bash
+        run: |
+          mkdir -p runtime-evidence
+          python3 - <<'PY'
+          import hashlib, io, json, urllib.request, zipfile, concurrent.futures
+          expected = {
+              'vcruntime140.dll':'270ba17bf89cc2eb6e6ce536eb78e4614ab5499f653ab7e07fe9e3d33bf3b6e3',
+              'vcruntime140_1.dll':'f3754fc6ec87bcf84e05f3287b5de7bd305a30a0e1db7d478cb6353600682784'}
+          def check(version):
+              url = f'https://www.python.org/ftp/python/{version}/python-{version}-embed-amd64.zip'
+              result = {'version':version,'url':url}
+              try:
+                  with urllib.request.urlopen(url,timeout=30) as r: raw=r.read()
+                  result['archive_sha256']=hashlib.sha256(raw).hexdigest()
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      result['files']={}
+                      for name,want in expected.items():
+                          if name in z.namelist():
+                              digest=hashlib.sha256(z.read(name)).hexdigest()
+                              result['files'][name]={'sha256':digest,'match':digest==want}
+                      result['both_match']=all(result['files'].get(n,{}).get('match',False) for n in expected)
+                      if result['both_match'] and 'LICENSE.txt' in z.namelist():
+                          open(f'runtime-evidence/python-{version}-LICENSE.txt','wb').write(z.read('LICENSE.txt'))
+              except Exception as e: result['error']=str(e)
+              return result
+          versions=[f'3.10.{i}' for i in range(12)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: results=list(ex.map(check,versions))
+          report={'expected':expected,'results':results,'scope':'Official embeddable distribution member comparison only; not proof of original acquisition or legal entitlement.'}
+          print(json.dumps(report,indent=2))
+          open('runtime-evidence/runtime-comparison.json','w').write(json.dumps(report,indent=2)+'\n')
+          PY
+      - name: Upload verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpython-runtime-provenance
+          path: runtime-evidence
+          retention-days: 30

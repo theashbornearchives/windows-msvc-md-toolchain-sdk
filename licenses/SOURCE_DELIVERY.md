@@ -20,3 +20,8 @@ The archive has SDK/cpython/amd64/vcruntime140.dll and vcruntime140_1.dll, both 
 ## Source recovery update — 2026-12-06
 
 The maintainer supplied the original selected development materials; repeated extraction is not required. See [recovered source evidence](RECOVERED_SOURCE_EVIDENCE.md) for binary-confirmed libiconv 1.18, complete XZ tarball comparison, source companion status and exact MSYS2 candidate package links and hashes. The package-member matches and nested source checksums are now verified; remaining obligations are documented in [release compliance](RELEASE_COMPLIANCE.md). No comprehensive clearance is claimed.
+
+
+## December 11 actual source delivery candidate
+
+[December 11 evidence](DECEMBER_11_CLOSURE_EVIDENCE.md) records restored original CMake/libarchive/libpsl source with byte-exact overlays (28 CMake pristine upstream test/fixture copies are not independently verified local originals), original libiconv Windows port and XZ sources, 36 original non-system direct linker inputs and portable replacement plan. R3 includes the original upstream archive and overlays, both LGPLv2.1 and LGPLv3 terms as applicable, and all relevant recovered source/project files; actual Windows build validation is pending. Use equivalent public access for approved binary and full companion; no unsupported source offer. The original XZ build includes LGPL getopt objects in four executable targets; source-based replacement/rebuild route is included. The Microsoft [scoped notice draft](MICROSOFT_REDISTRIBUTION_NOTICE_DRAFT.md) remains conditional.

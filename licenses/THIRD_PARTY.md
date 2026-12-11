@@ -114,3 +114,8 @@ See [recovered source evidence](RECOVERED_SOURCE_EVIDENCE.md) for recovered Wind
 ## Verified MSYS2 sources and expanded review
 
 See [release compliance](RELEASE_COMPLIANCE.md) for exact MSYS2 DLL package-member matches, source archive checksums, original CPython dependency license records, data attribution and Microsoft runtime evidence. The earlier package-candidate status is superseded for libidn2 and libunistring; the publication gates and other incomplete license/combined-work evidence remain binding.
+
+
+## December 11 provenance and attribution update
+
+The original development evidence was supplied and reconciled in [December 11 closure evidence](DECEMBER_11_CLOSURE_EVIDENCE.md). Brotli version 1.1.0 is supported by original header/build/install metadata. Original gRPC NOTICE.txt and third-party address_sorting, utf8_range and xxhash notices, CMake vendored notices and CPython dependency notices were added to the private R3 companion (91 original-development notice files total). RE2 exact release attribution and final transitive inclusion review remain qualified. The exact XZ 5.8.1 COPYING distinguishes 0BSD liblzma and tools from linked LGPL GNU getopt and distinct GPL scripts; all four original shipped XZ executable rules include GNU getopt. The libiconv Windows port carries LGPLv3 at its root and the underlying libiconv code LGPLv2.1-or-later; preserve both applicable terms and GNU GPLv3. No limitation on upstream modification, redistribution or relinking rights is imposed by the author license. See [current compliance](RELEASE_COMPLIANCE.md) before publication.

@@ -55,3 +55,8 @@ Candidate assets: unchanged SDK.zip, the consolidated SDK_Licensing_Companion_Re
 
 ## December 8 licensing checkpoint
 The original companion was recovered and verified, and a local R2 review candidate was assembled with expanded notices, verified runtime identity and upstream combined-work source candidates. See [December 8 closure evidence](../licenses/DECEMBER_8_CLOSURE_EVIDENCE.md) for exact hashes, source/relinking scope and contractual hold. Do not publish the R2 candidate as final corresponding source until the remaining gates are met. Preserve the unchanged original SDK and author license.
+
+
+## December 11 current handoff — replaces older candidate names
+
+The verified private R3 companion (`SDK_Licensing_Companion_R3_Review.zip`, 94,656,263 bytes, SHA-256 `41ef5738d189ebcb08989627f4e3c0dc0a8b11d4910ac7f435c4368f570bc3c7`) is not an approved release asset. No bulk evidence extraction is presently needed. Execute the packaged `relink/validate_relink.py` from an x64 Visual Studio 2022 developer prompt (or use its `Run-Validation.cmd`) with the unchanged SDK.zip and a new output directory. Review RESULTS.json and any failed logs, verify exports/ABI and runtime operation, then confirm applicable Microsoft contractual terms/downstream agreement and final notice/privacy review. Only after approval name the final public companion and regenerate its checksum list; do not publish the private R3 ZIP, old candidates, original Dev archive, raw environment snapshots or private review kits. Use the existing About metadata, manual draft v1.0.0 target main, unchanged SDK.zip, approved companion and checksum file. See [December 11 evidence](../licenses/DECEMBER_11_CLOSURE_EVIDENCE.md) for current gates.

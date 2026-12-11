@@ -91,3 +91,8 @@ See [SUPPORT.md](SUPPORT.md), [compatibility and usage details](docs/COMPATIBILI
 **Does it support /MT?** This distribution targets /MD. An /MT build is not included as a supported edition.
 
 **Is this an open-source release?** The author's original materials are licensed for free use, not under an open-source license. Bundled upstream components retain their own open-source or other applicable licenses.
+
+
+### December 11 licensing progress
+
+The original development source and build evidence has now been recovered and verified. The private R3 review companion includes exact source overlays, original notices, recovered direct linker inputs and a portable replacement procedure. Actual Windows relinking/source-build validation and the remaining contractual/notice/publication gates are not yet closed. See [current licensing checkpoint](licenses/DECEMBER_11_CLOSURE_EVIDENCE.md). The binary download is not yet published.

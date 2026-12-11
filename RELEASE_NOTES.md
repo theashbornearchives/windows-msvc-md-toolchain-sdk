@@ -33,3 +33,8 @@ See the [README](https://github.com/theashbornearchives/windows-msvc-md-toolchai
 ### Licensing status before publication
 
 Exact historical MSYS2 source packages and the matching Mozilla certificate source have been recovered; the original local XZ/libiconv sources and notices are included in a consolidated licensing candidate. This release description must not be used to represent an approved public binary until the remaining conditions documented in [release compliance](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/blob/main/licenses/RELEASE_COMPLIANCE.md) have been resolved. The original SDK is unchanged.
+
+
+### December 11 pre-publication update
+
+The original SDK remains unchanged. The original source/build evidence was recovered, and a private R3 review companion was assembled with original relink inputs, source restoration and portable validation instructions. A successful static preflight is not a Windows relinking test. Before finalizing this release description, close the [December 11 licensing and distribution gates](https://github.com/theashbornearchives/windows-msvc-md-toolchain-sdk/blob/main/licenses/DECEMBER_11_CLOSURE_EVIDENCE.md), finalize the public companion and checksum file, and verify Windows compatibility/security. Do not attach private review candidates.
